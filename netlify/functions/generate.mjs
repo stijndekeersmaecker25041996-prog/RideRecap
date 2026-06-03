@@ -25,7 +25,7 @@ export const handler = async (event) => {
     // ACTION 1: Extract stats from Strava screenshot
     if (action === "extract_stats") {
       const response = await client.messages.create({
-        model: "claude-sonnet-4-20250514",
+        model: "claude-sonnet-4-6",
         max_tokens: 500,
         messages: [{
           role: "user",
@@ -64,7 +64,7 @@ Use exact values from the image. Numbers only, no units. Empty string if not vis
     // ACTION 2: Generate full story config from prompt + stats
     if (action === "generate_story") {
       const response = await client.messages.create({
-        model: "claude-sonnet-4-20250514",
+        model: "claude-sonnet-4-6",
         max_tokens: 1500,
         messages: [{
           role: "user",
