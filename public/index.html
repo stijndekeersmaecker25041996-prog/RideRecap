@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIDE RECAP — Epic Story Generator · SDK Digital Works</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap');
+
+  :root {
+    --orange: #FC4C02;
+    --orange-dim: rgba(252,76,2,0.12);
+    --orange-border: rgba(252,76,2,0.28);
+    --bg: #0c0c0c;
+    --surface: #141414;
+    --surface2: #1b1b1b;
+    --muted: rgba(255,255,255,0.32);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: #fff;
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    padding: 56px 24px 44px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(58px, 13vw, 96px);
+    letter-spacing: 8px;
+    line-height: 0.85;
+    color: #fff;
+  }
+
+  h1 em { color: var(--orange); font-style: normal; }
+
+  .tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+
+  /* Steps */
+  .steps {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    max-width: 560px;
+    margin: 32px auto 0;
+  }
+
+  .step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+
+  .step::after {
+    content: '→';
+    position: absolute;
+    right: -8px; top: 9px;
+    color: var(--orange);
+    font-size: 13px;
+    opacity: 0.35;
+  }
+  .step:last-child::after { display: none; }
+
+  .step-num {
+    width: 26px; height: 26px;
+    border: 1px solid var(--orange-border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 5px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    color: var(--orange);
+  }
+
+  .step-lbl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  @media (max-width: 800px) {
+    main { grid-template-columns: 1fr; }
+  }
+
+  /* ── PANEL ── */
+  .panel {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 28px;
+  }
+
+  .panel-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .panel-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--orange-border);
+  }
+
+  /* Upload zones */
+  .upload-zone {
+    border: 1px dashed rgba(255,255,255,0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .upload-zone:hover, .upload-zone.drag { border-color: var(--orange); background: var(--orange-dim); }
+  .upload-zone.filled { border-color: rgba(252,76,2,0.45); border-style: solid; }
+
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer;
+    width: 100%; height: 100%; z-index: 2;
+  }
+
+  .upload-inner {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 16px;
+  }
+
+  .u-icon { font-size: 20px; flex-shrink: 0; }
+
+  .u-text { flex: 1; }
+
+  .u-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .u-hint {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 1px;
+    display: block;
+  }
+
+  .u-check { font-size: 15px; opacity: 0; transition: opacity 0.2s; color: var(--orange); }
+  .upload-zone.filled .u-check { opacity: 1; }
+
+  .u-thumb {
+    width: 100%;
+    max-height: 90px;
+    object-fit: cover;
+    display: none;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .upload-zone.filled .u-thumb { display: block; }
+
+  /* Style prompt */
+  .prompt-box {
+    margin: 16px 0 10px;
+  }
+
+  .prompt-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .prompt-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #fff;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    height: 70px;
+  }
+
+  .prompt-input:focus { border-color: var(--orange); }
+  .prompt-input::placeholder { color: rgba(255,255,255,0.2); font-style: italic; }
+
+  .prompt-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .prompt-chip {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .prompt-chip:hover {
+    color: var(--orange);
+    border-color: var(--orange-border);
+    background: var(--orange-dim);
+  }
+
+  /* Stats readout */
+  .stats-box {
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: none;
+  }
+  .stats-box.show { display: block; }
+
+  .stats-box-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .stats-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .sf label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 7px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .sf input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 7px 9px;
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .sf input:focus { border-color: var(--orange); }
+
+  /* Generate button */
+  .gen-btn {
+    width: 100%;
+    padding: 17px;
+    background: var(--orange);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gen-btn:hover:not(:disabled) {
+    background: #e04400;
+    box-shadow: 0 8px 32px rgba(252,76,2,0.45);
+    transform: translateY(-1px);
+  }
+
+  .gen-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  .gen-btn.loading::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: shimmer 1s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .status {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 10px;
+    min-height: 16px;
+  }
+
+  /* ── PREVIEW ── */
+  .preview-wrap { position: sticky; top: 24px; }
+
+  .preview-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .preview-label::after { content: ''; flex: 1; height: 1px; background: var(--orange-border); }
+
+  .preview-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9/16;
+    background: #111;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .preview-empty {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px;
+  }
+
+  .preview-empty-icon { font-size: 42px; opacity: 0.22; }
+  .preview-empty-txt {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0 28px;
+    opacity: 0.45;
+  }
+
+  /* Story */
+  #story {
+    position: absolute; inset: 0;
+    display: none;
+  }
+
+  #s-bg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  #s-grad {
+    position: absolute; inset: 0;
+  }
+
+  #s-route {
+    position: absolute;
+    top: 48%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    width: 78%; height: 78%;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    transition: opacity 0.3s;
+  }
+
+  .s-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 5% 7%;
+    text-align: center;
+  }
+
+  .s-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(7px,1.8vw,10px);
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 3%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .s-dot { width: 4px; height: 4px; border-radius: 50%; display: inline-block; }
+
+  .s-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(30px,8.5vw,58px);
+    letter-spacing: 0.1em;
+    line-height: 0.86;
+  }
+
+  .s-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(6px,1.5vw,9px);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 5px;
+    opacity: 0.35;
+  }
+
+  .s-divider {
+    position: absolute;
+    left: 6%; right: 6%;
+    bottom: 33%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .s-div-line { flex: 1; height: 1px; }
+  .s-div-line.r { transform: scaleX(-1); }
+
+  .s-stats {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0 6% 5%;
+  }
+
+  .s-main { text-align: center; margin-bottom: 2.5%; }
+
+  .s-main-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(34px,10vw,72px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .s-main-unit {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(7px,1.8vw,11px);
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+  }
+
+  .s-row {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    margin-bottom: 2.5%;
+  }
+
+  .s-vdiv { margin: 5px 0; }
+
+  .s-item { text-align: center; padding: 2.5% 2%; }
+
+  .s-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(13px,3.8vw,26px);
+    line-height: 1;
+  }
+
+  .s-unit {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(5px,1.3vw,8px);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin-top: 1px;
+  }
+
+  .s-lbl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(4px,1.1vw,7px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    opacity: 0.3;
+  }
+
+  .s-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2.5%;
+  }
+
+  .s-footer-l, .s-footer-txt {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(5px,1.2vw,7px);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.25;
+  }
+
+  .s-footer-r { display: flex; align-items: center; gap: 4px; }
+  .s-footer-dot { width: 4px; height: 4px; border-radius: 50%; opacity: 0.45; }
+
+  /* Download */
+  .dl-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid var(--orange-border);
+    border-radius: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--orange);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    display: none;
+  }
+
+  .dl-btn:hover { background: var(--orange-dim); border-color: var(--orange); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 28px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  footer p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.13);
+    text-transform: uppercase;
+  }
+
+  footer strong { color: var(--orange); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">SDK Digital Works</div>
+  <h1>RIDE<br><em>RECAP</em></h1>
+  <div class="tagline">Maak van jouw rit een epic Instagram Story</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-lbl">Ritfoto</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-lbl">Kaart</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-lbl">Stats</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-lbl">Stijl</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-lbl">Genereer</div></div>
+  </div>
+</header>
+
+<main>
+  <div>
+    <div class="panel">
+      <div class="panel-title">Jouw materiaal</div>
+
+      <div class="upload-zone" id="z-photo" ondragover="drag(event,this)" ondragleave="undrag(this)" ondrop="drop(event,'photo')">
+        <input type="file" accept="image/*" onchange="pick(event,'photo')">
+        <div class="upload-inner">
+          <span class="u-icon">📸</span>
+          <div class="u-text">
+            <span class="u-name">Epic Ritfoto</span>
+            <span class="u-hint">Jouw beste foto van de rit</span>
+          </div>
+          <span class="u-check">✓</span>
+        </div>
+        <img class="u-thumb" id="th-photo">
+      </div>
+
+      <div class="upload-zone" id="z-map" ondragover="drag(event,this)" ondragleave="undrag(this)" ondrop="drop(event,'map')">
+        <input type="file" accept="image/*" onchange="pick(event,'map')">
+        <div class="upload-inner">
+          <span class="u-icon">🗺️</span>
+          <div class="u-text">
+            <span class="u-name">Strava Kaart</span>
+            <span class="u-hint">Screenshot van je routekaart</span>
+          </div>
+          <span class="u-check">✓</span>
+        </div>
+        <img class="u-thumb" id="th-map">
+      </div>
+
+      <div class="upload-zone" id="z-stats" ondragover="drag(event,this)" ondragleave="undrag(this)" ondrop="drop(event,'stats')">
+        <input type="file" accept="image/*" onchange="pick(event,'stats')">
+        <div class="upload-inner">
+          <span class="u-icon">📊</span>
+          <div class="u-text">
+            <span class="u-name">Strava Stats</span>
+            <span class="u-hint">Screenshot van je activiteitscijfers</span>
+          </div>
+          <span class="u-check">✓</span>
+        </div>
+        <img class="u-thumb" id="th-stats">
+      </div>
+
+      <!-- Style prompt -->
+      <div class="prompt-box">
+        <span class="prompt-label">✦ Stijl prompt — beschrijf de vibe</span>
+        <textarea class="prompt-input" id="style-prompt" placeholder="bv. donker en minimalistisch, nachtrit vibe..."></textarea>
+        <div class="prompt-examples">
+          <span class="prompt-chip" onclick="setPrompt('donker cinematisch, nacht vibe')">🌙 Nacht vibe</span>
+          <span class="prompt-chip" onclick="setPrompt('zonsondergang warm oranje goud retro')">🌅 Zonsondergang</span>
+          <span class="prompt-chip" onclick="setPrompt('minimalistisch wit clean modern')">◻ Minimaal</span>
+          <span class="prompt-chip" onclick="setPrompt('brutaal ruw zwart contrast krachtig')">⚡ Brutaal</span>
+          <span class="prompt-chip" onclick="setPrompt('neon cyberpunk elektrisch blauw')">💜 Neon</span>
+        </div>
+      </div>
+
+      <!-- Stats readout -->
+      <div class="stats-box" id="stats-box">
+        <div class="stats-box-title">✓ Herkende stats — pas aan indien nodig</div>
+        <div class="stats-fields">
+          <div class="sf"><label>Afstand (km)</label><input type="text" id="f-dist" placeholder="91.55" oninput="liveUpdate()"></div>
+          <div class="sf"><label>Tijd</label><input type="text" id="f-time" placeholder="3:02:37" oninput="liveUpdate()"></div>
+          <div class="sf"><label>Gem. Snelheid</label><input type="text" id="f-avg" placeholder="30.1" oninput="liveUpdate()"></div>
+          <div class="sf"><label>Max. Snelheid</label><input type="text" id="f-max" placeholder="51.6" oninput="liveUpdate()"></div>
+        </div>
+      </div>
+
+      <button class="gen-btn" id="gen-btn" onclick="generate()" disabled>
+        Genereer Epic Story
+      </button>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="preview-wrap">
+    <div class="preview-label">Live voorbeeld</div>
+    <div class="preview-box">
+      <div class="preview-empty" id="empty-state">
+        <div class="preview-empty-icon">🚴</div>
+        <div class="preview-empty-txt">Upload je foto's<br>om te starten</div>
+      </div>
+
+      <div id="story">
+        <img id="s-bg" src="" alt="">
+        <div id="s-grad"></div>
+        <img id="s-route" src="" alt="">
+
+        <div class="s-top">
+          <div class="s-eyebrow" id="s-eyebrow">
+            <span class="s-dot" id="s-dot1"></span>
+            <span id="s-date"></span>
+            <span class="s-dot" id="s-dot2"></span>
+          </div>
+          <div class="s-title" id="s-title">RIDE<br>RECAP</div>
+          <div class="s-sub">Maldegem — Knokke-Heist Loop</div>
+        </div>
+
+        <div class="s-divider">
+          <div class="s-div-line" id="s-divl"></div>
+          <span style="font-size:11px;opacity:0.6">🚴</span>
+          <div class="s-div-line r" id="s-divr"></div>
+        </div>
+
+        <div class="s-stats">
+          <div class="s-main">
+            <div class="s-main-val" id="s-dist">—</div>
+            <div class="s-main-unit" id="s-dist-unit">Kilometer</div>
+          </div>
+          <div class="s-row">
+            <div class="s-item">
+              <div class="s-val" id="s-time" style="font-size:clamp(11px,3.2vw,20px)">—</div>
+              <div class="s-unit" id="s-time-unit">HH:MM</div>
+              <div class="s-lbl">Tijd</div>
+            </div>
+            <div class="s-vdiv" id="s-vd1"></div>
+            <div class="s-item">
+              <div class="s-val" id="s-avg">—</div>
+              <div class="s-unit" id="s-avg-unit">km/u</div>
+              <div class="s-lbl">Gem. Snelheid</div>
+            </div>
+            <div class="s-vdiv" id="s-vd2"></div>
+            <div class="s-item">
+              <div class="s-val" id="s-max">—</div>
+              <div class="s-unit" id="s-max-unit">km/u</div>
+              <div class="s-lbl">Max. Snelheid</div>
+            </div>
+          </div>
+          <div class="s-footer" id="s-footer">
+            <div class="s-footer-l">via Strava</div>
+            <div class="s-footer-r">
+              <div class="s-footer-dot" id="s-fdot"></div>
+              <div class="s-footer-txt">SDK Digital Works</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="dl-btn" id="dl-btn" onclick="downloadStory()">⬇ Download als PNG</button>
+  </div>
+</main>
+
+<footer>
+  <p>Gemaakt door <strong>SDK Digital Works</strong> · Design That Works</p>
+</footer>
+
+<script>
+  const uploads = { photo: null, map: null, stats: null };
+  let currentStyle = getDefaultStyle();
+
+  function getDefaultStyle() {
+    return {
+      primaryColor: '#FC4C02',
+      accentColor: '#ffffff',
+      bgGradient: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.93) 78%, rgba(0,0,0,0.97) 100%)',
+      titleColor: '#ffffff',
+      titleShadow: '0 0 50px rgba(252,76,2,0.2), 0 4px 20px rgba(0,0,0,0.9)',
+      statColor: '#ffffff',
+      labelColor: '#FC4C02',
+      dividerColor: 'rgba(252,76,2,0.4)',
+      routeOpacity: '0.55',
+      routeGlow: 'drop-shadow(0 0 5px #FC4C02) drop-shadow(0 0 16px rgba(252,76,2,0.6)) brightness(1.1)',
+    };
+  }
+
+  function applyStyle(style) {
+    currentStyle = { ...getDefaultStyle(), ...style };
+    const s = currentStyle;
+    document.getElementById('s-grad').style.background = s.bgGradient;
+    document.getElementById('s-title').style.color = s.titleColor;
+    document.getElementById('s-title').style.textShadow = s.titleShadow;
+    document.getElementById('s-dist').style.color = s.statColor;
+    document.getElementById('s-time').style.color = s.statColor;
+    document.getElementById('s-avg').style.color = s.statColor;
+    document.getElementById('s-max').style.color = s.statColor;
+    document.getElementById('s-dist-unit').style.color = s.labelColor;
+    document.getElementById('s-time-unit').style.color = s.labelColor;
+    document.getElementById('s-avg-unit').style.color = s.labelColor;
+    document.getElementById('s-max-unit').style.color = s.labelColor;
+    document.getElementById('s-eyebrow').style.color = s.primaryColor;
+    document.getElementById('s-dot1').style.background = s.primaryColor;
+    document.getElementById('s-dot2').style.background = s.primaryColor;
+    document.getElementById('s-divl').style.background = `linear-gradient(to right, transparent, ${s.dividerColor})`;
+    document.getElementById('s-divr').style.background = `linear-gradient(to right, transparent, ${s.dividerColor})`;
+    document.getElementById('s-vd1').style.background = s.dividerColor;
+    document.getElementById('s-vd2').style.background = s.dividerColor;
+    document.getElementById('s-fdot').style.background = s.primaryColor;
+    const route = document.getElementById('s-route');
+    route.style.opacity = s.routeOpacity;
+    route.style.filter = s.routeGlow;
+  }
+
+  function setPrompt(text) {
+    document.getElementById('style-prompt').value = text;
+  }
+
+  function drag(e, el) { e.preventDefault(); el.classList.add('drag'); }
+  function undrag(el) { el.classList.remove('drag'); }
+  function drop(e, type) {
+    e.preventDefault();
+    document.getElementById('z-' + type).classList.remove('drag');
+    if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0], type);
+  }
+  function pick(e, type) {
+    if (e.target.files[0]) processFile(e.target.files[0], type);
+  }
+
+  function processFile(file, type) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      uploads[type] = e.target.result;
+      const zone = document.getElementById('z-' + type);
+      const thumb = document.getElementById('th-' + type);
+      zone.classList.add('filled');
+      thumb.src = e.target.result;
+      if (type === 'photo') { document.getElementById('s-bg').src = e.target.result; showStory(); }
+      if (type === 'map') processMap(e.target.result);
+      if (type === 'stats') readStats(e.target.result);
+      checkReady();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showStory() {
+    document.getElementById('empty-state').style.display = 'none';
+    document.getElementById('story').style.display = 'block';
+    document.getElementById('s-grad').style.background = currentStyle.bgGradient;
+    const now = new Date();
+    document.getElementById('s-date').textContent =
+      `${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;
+  }
+
+  function checkReady() {
+    document.getElementById('gen-btn').disabled = !(uploads.photo && uploads.map);
+  }
+
+  // Extract orange GPS line from map
+  function processMap(src) {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const id = ctx.getImageData(0, 0, c.width, c.height);
+      const d = id.data;
+      const w = c.width, h = c.height;
+
+      // Detect orange pixels
+      const mask = new Uint8Array(w * h);
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i+1], b = d[i+2];
+        mask[i/4] = (r > 150 && g > 30 && g < 190 && b < 110 && r > g + 20 && r > b + 60) ? 1 : 0;
+      }
+
+      // Dilate to fill gaps — radius 5 for smooth line
+      const dilated = new Uint8Array(w * h);
+      const radius = 5;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          let found = false;
+          outer: for (let dy = -radius; dy <= radius; dy++) {
+            for (let dx = -radius; dx <= radius; dx++) {
+              const nx = x+dx, ny = y+dy;
+              if (nx>=0 && nx<w && ny>=0 && ny<h && mask[ny*w+nx]) { found=true; break outer; }
+            }
+          }
+          dilated[y*w+x] = found ? 1 : 0;
+        }
+      }
+
+      // Build output
+      const out = new Uint8ClampedArray(w * h * 4);
+      for (let i = 0; i < w * h; i++) {
+        const o = i * 4;
+        if (dilated[i]) { out[o]=252; out[o+1]=76; out[o+2]=2; out[o+3]=220; }
+      }
+
+      ctx.putImageData(new ImageData(out, w, h), 0, 0);
+      const routeImg = document.getElementById('s-route');
+      routeImg.src = c.toDataURL('image/png');
+      routeImg.style.opacity = currentStyle.routeOpacity;
+      routeImg.style.filter = currentStyle.routeGlow;
+    };
+    img.src = src;
+  }
+
+  // Read stats via Claude API (Netlify function)
+  async function readStats(src) {
+    setStatus('Stats herkennen via AI...');
+    try {
+      const base64 = src.split(',')[1];
+      const mediaType = src.split(';')[0].split(':')[1];
+
+      const res = await fetch('/.netlify/functions/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'extract_stats', imageBase64: base64, mediaType })
+      });
+
+      const data = await res.json();
+      const stats = data.stats || {};
+
+      if (stats.distance) document.getElementById('f-dist').value = stats.distance;
+      if (stats.time || stats.moving_time) document.getElementById('f-time').value = stats.time || stats.moving_time;
+      if (stats.avg_speed) document.getElementById('f-avg').value = stats.avg_speed;
+      if (stats.max_speed) document.getElementById('f-max').value = stats.max_speed;
+
+      document.getElementById('stats-box').classList.add('show');
+      liveUpdate();
+      setStatus('✓ Stats herkend — pas aan indien nodig');
+    } catch(e) {
+      setStatus('Stats upload gelukt — vul aan indien nodig');
+      document.getElementById('stats-box').classList.add('show');
+    }
+  }
+
+  function liveUpdate() {
+    const dist = document.getElementById('f-dist').value;
+    const time = document.getElementById('f-time').value;
+    const avg = document.getElementById('f-avg').value;
+    const max = document.getElementById('f-max').value;
+    if (dist) document.getElementById('s-dist').textContent = dist;
+    if (time) document.getElementById('s-time').textContent = time;
+    if (avg) document.getElementById('s-avg').textContent = avg;
+    if (max) document.getElementById('s-max').textContent = max;
+  }
+
+  async function generate() {
+    const btn = document.getElementById('gen-btn');
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btn.textContent = 'Genereren...';
+
+    const prompt = document.getElementById('style-prompt').value.trim();
+
+    // Generate style from prompt if provided
+    if (prompt) {
+      setStatus('Stijl genereren via AI...');
+      try {
+        const res = await fetch('/.netlify/functions/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'generate_style', stylePrompt: prompt })
+        });
+        const data = await res.json();
+        if (data.style) applyStyle(data.style);
+      } catch(e) {
+        console.log('Style generation failed, using default');
+      }
+    }
+
+    showStory();
+    liveUpdate();
+    document.getElementById('dl-btn').style.display = 'block';
+
+    btn.classList.remove('loading');
+    btn.textContent = 'Opnieuw Genereren';
+    btn.disabled = false;
+    setStatus('✓ Klaar om te posten! 🔥');
+  }
+
+  function setStatus(msg) { document.getElementById('status').textContent = msg; }
+
+  // Download as PNG using html2canvas
+  async function downloadStory() {
+    setStatus('PNG genereren...');
+    const storyEl = document.getElementById('story');
+    try {
+      const canvas = await html2canvas(storyEl, {
+        useCORS: true,
+        allowTaint: true,
+        scale: 3,
+        width: storyEl.offsetWidth,
+        height: storyEl.offsetHeight,
+        backgroundColor: null,
+      });
+      const link = document.createElement('a');
+      link.download = `ride-recap-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      setStatus('✓ Download gestart!');
+    } catch(e) {
+      setStatus('Download mislukt — maak een screenshot');
+    }
+  }
+
+  // Init style
+  applyStyle(getDefaultStyle());
+</script>
+</body>
+</html>

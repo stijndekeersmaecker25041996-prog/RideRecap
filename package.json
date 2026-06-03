@@ -1,0 +1,14 @@
+{
+  "name": "riderecap",
+  "version": "1.0.0",
+  "description": "Epic Strava Story Generator by SDK Digital Works",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}
