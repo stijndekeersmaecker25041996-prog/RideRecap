@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,12 +11,12 @@
 
   :root {
     --orange: #FC4C02;
-    --orange-dim: rgba(252,76,2,0.12);
-    --orange-border: rgba(252,76,2,0.28);
-    --bg: #0c0c0c;
-    --surface: #141414;
-    --surface2: #1b1b1b;
-    --muted: rgba(255,255,255,0.32);
+    --orange-dim: rgba(252,76,2,0.1);
+    --orange-border: rgba(252,76,2,0.25);
+    --bg: #0a0a0a;
+    --surface: #131313;
+    --surface2: #1a1a1a;
+    --muted: rgba(255,255,255,0.3);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,26 +28,26 @@
     min-height: 100vh;
   }
 
-  /* ── HEADER ── */
+  /* HEADER */
   header {
     text-align: center;
-    padding: 56px 24px 44px;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 52px 24px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
   }
 
   .brand {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: 5px;
+    letter-spacing: 6px;
     color: var(--orange);
     text-transform: uppercase;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   h1 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(58px, 13vw, 96px);
+    font-size: clamp(56px, 12vw, 92px);
     letter-spacing: 8px;
     line-height: 0.85;
     color: #fff;
@@ -56,277 +57,207 @@
 
   .tagline {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 4px;
     color: var(--muted);
     text-transform: uppercase;
-    margin-top: 16px;
+    margin-top: 14px;
   }
 
-  /* Steps */
   .steps {
     display: flex;
     justify-content: center;
-    gap: 0;
-    max-width: 560px;
-    margin: 32px auto 0;
+    max-width: 500px;
+    margin: 28px auto 0;
   }
 
-  .step {
-    flex: 1;
-    text-align: center;
-    position: relative;
-  }
-
+  .step { flex: 1; text-align: center; position: relative; }
   .step::after {
     content: '→';
     position: absolute;
-    right: -8px; top: 9px;
+    right: -6px; top: 8px;
     color: var(--orange);
-    font-size: 13px;
-    opacity: 0.35;
+    font-size: 11px;
+    opacity: 0.3;
   }
   .step:last-child::after { display: none; }
 
   .step-num {
-    width: 26px; height: 26px;
+    width: 24px; height: 24px;
     border: 1px solid var(--orange-border);
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 5px;
+    margin: 0 auto 4px;
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--orange);
   }
 
   .step-lbl {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 8px;
+    font-size: 7px;
     letter-spacing: 2px;
     color: var(--muted);
     text-transform: uppercase;
   }
 
-  /* ── MAIN ── */
+  /* MAIN */
   main {
-    max-width: 1060px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 48px 24px 72px;
+    padding: 44px 24px 72px;
     display: grid;
-    grid-template-columns: 400px 1fr;
-    gap: 36px;
+    grid-template-columns: 380px 1fr;
+    gap: 32px;
     align-items: start;
   }
 
-  @media (max-width: 800px) {
+  @media (max-width: 780px) {
     main { grid-template-columns: 1fr; }
   }
 
-  /* ── PANEL ── */
+  /* PANEL */
   .panel {
     background: var(--surface);
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.05);
     border-radius: 14px;
-    padding: 28px;
+    padding: 26px;
   }
 
   .panel-title {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 700;
     letter-spacing: 4px;
     color: var(--orange);
     text-transform: uppercase;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
-  .panel-title::after {
-    content: ''; flex: 1; height: 1px;
-    background: var(--orange-border);
-  }
+  .panel-title::after { content: ''; flex: 1; height: 1px; background: var(--orange-border); }
 
-  /* Upload zones */
+  /* UPLOAD ZONES */
   .upload-zone {
-    border: 1px dashed rgba(255,255,255,0.1);
+    border: 1px dashed rgba(255,255,255,0.08);
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s;
     position: relative;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     overflow: hidden;
   }
-
   .upload-zone:hover, .upload-zone.drag { border-color: var(--orange); background: var(--orange-dim); }
-  .upload-zone.filled { border-color: rgba(252,76,2,0.45); border-style: solid; }
+  .upload-zone.filled { border-color: rgba(252,76,2,0.4); border-style: solid; }
+  .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; z-index: 2; }
 
-  .upload-zone input[type="file"] {
-    position: absolute; inset: 0;
-    opacity: 0; cursor: pointer;
-    width: 100%; height: 100%; z-index: 2;
-  }
-
-  .upload-inner {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 14px 16px;
-  }
-
-  .u-icon { font-size: 20px; flex-shrink: 0; }
-
+  .upload-inner { display: flex; align-items: center; gap: 12px; padding: 13px 15px; }
+  .u-icon { font-size: 18px; flex-shrink: 0; }
   .u-text { flex: 1; }
-
-  .u-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: rgba(255,255,255,0.65);
-    text-transform: uppercase;
-    display: block;
-  }
-
-  .u-hint {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 1px;
-    display: block;
-  }
-
-  .u-check { font-size: 15px; opacity: 0; transition: opacity 0.2s; color: var(--orange); }
+  .u-name { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: rgba(255,255,255,0.6); text-transform: uppercase; display: block; }
+  .u-hint { font-size: 10px; color: var(--muted); margin-top: 1px; display: block; }
+  .u-check { font-size: 13px; opacity: 0; transition: opacity 0.2s; color: var(--orange); }
   .upload-zone.filled .u-check { opacity: 1; }
-
-  .u-thumb {
-    width: 100%;
-    max-height: 90px;
-    object-fit: cover;
-    display: none;
-    border-top: 1px solid rgba(255,255,255,0.05);
-  }
+  .u-thumb { width: 100%; max-height: 80px; object-fit: cover; display: none; border-top: 1px solid rgba(255,255,255,0.04); }
   .upload-zone.filled .u-thumb { display: block; }
 
-  /* Style prompt */
-  .prompt-box {
-    margin: 16px 0 10px;
-  }
+  /* PROMPT */
+  .prompt-section { margin: 14px 0 10px; }
 
   .prompt-label {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 9px;
+    font-size: 8px;
     letter-spacing: 3px;
     color: var(--orange);
     text-transform: uppercase;
     display: block;
+    margin-bottom: 6px;
+  }
+
+  .prompt-hint {
+    font-size: 10px;
+    color: var(--muted);
     margin-bottom: 8px;
+    line-height: 1.5;
+    font-style: italic;
   }
 
   .prompt-input {
     width: 100%;
     background: var(--surface2);
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.07);
     border-radius: 8px;
-    padding: 12px 14px;
+    padding: 11px 13px;
     color: #fff;
     font-family: 'Barlow', sans-serif;
     font-size: 13px;
     outline: none;
     transition: border-color 0.2s;
     resize: none;
-    height: 70px;
+    height: 72px;
+    line-height: 1.5;
   }
-
   .prompt-input:focus { border-color: var(--orange); }
-  .prompt-input::placeholder { color: rgba(255,255,255,0.2); font-style: italic; }
+  .prompt-input::placeholder { color: rgba(255,255,255,0.18); font-style: italic; }
 
-  .prompt-examples {
+  .prompt-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
+    gap: 5px;
+    margin-top: 7px;
   }
 
-  .prompt-chip {
+  .chip {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 9px;
+    font-size: 8px;
     letter-spacing: 1px;
-    color: rgba(255,255,255,0.35);
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
     border-radius: 20px;
-    padding: 4px 10px;
+    padding: 4px 9px;
     cursor: pointer;
     transition: all 0.15s;
     text-transform: uppercase;
   }
+  .chip:hover { color: var(--orange); border-color: var(--orange-border); background: var(--orange-dim); }
 
-  .prompt-chip:hover {
-    color: var(--orange);
-    border-color: var(--orange-border);
-    background: var(--orange-dim);
-  }
-
-  /* Stats readout */
+  /* STATS BOX */
   .stats-box {
     background: var(--surface2);
-    border: 1px solid rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.04);
     border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
+    padding: 13px 15px;
+    margin-bottom: 8px;
     display: none;
   }
   .stats-box.show { display: block; }
 
   .stats-box-title {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 8px;
+    font-size: 7px;
     letter-spacing: 3px;
     color: var(--orange);
     text-transform: uppercase;
     margin-bottom: 10px;
   }
 
-  .stats-fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
+  .stats-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
-  .sf label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 7px;
-    letter-spacing: 2px;
-    color: var(--muted);
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 3px;
-  }
-
-  .sf input {
-    width: 100%;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 6px;
-    padding: 7px 9px;
-    color: #fff;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 16px;
-    letter-spacing: 1px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
+  .sf label { font-family: 'Barlow Condensed', sans-serif; font-size: 7px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 3px; }
+  .sf input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 7px 9px; color: #fff; font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 1px; outline: none; transition: border-color 0.2s; }
   .sf input:focus { border-color: var(--orange); }
 
-  /* Generate button */
+  /* GEN BUTTON */
   .gen-btn {
     width: 100%;
-    padding: 17px;
+    padding: 16px;
     background: var(--orange);
     border: none;
     border-radius: 10px;
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 20px;
+    font-size: 19px;
     letter-spacing: 5px;
     color: #fff;
     cursor: pointer;
@@ -335,55 +266,20 @@
     position: relative;
     overflow: hidden;
   }
+  .gen-btn:hover:not(:disabled) { background: #e04400; box-shadow: 0 8px 32px rgba(252,76,2,0.4); transform: translateY(-1px); }
+  .gen-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+  .gen-btn.loading::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); animation: shimmer 1s infinite; }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-  .gen-btn:hover:not(:disabled) {
-    background: #e04400;
-    box-shadow: 0 8px 32px rgba(252,76,2,0.45);
-    transform: translateY(-1px);
-  }
+  .status { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; text-align: center; margin-top: 9px; min-height: 14px; }
 
-  .gen-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
-
-  .gen-btn.loading::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-    animation: shimmer 1s infinite;
-  }
-
-  @keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
-
-  .status {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--orange);
-    text-transform: uppercase;
-    text-align: center;
-    margin-top: 10px;
-    min-height: 16px;
-  }
-
-  /* ── PREVIEW ── */
+  /* PREVIEW */
   .preview-wrap { position: sticky; top: 24px; }
 
-  .preview-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    color: var(--orange);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .preview-label { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: 4px; color: var(--orange); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
   .preview-label::after { content: ''; flex: 1; height: 1px; background: var(--orange-border); }
 
+  /* THE STORY CONTAINER — fixed 9:16 ratio */
   .preview-box {
     position: relative;
     width: 100%;
@@ -391,32 +287,21 @@
     background: #111;
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.05);
   }
 
-  .preview-empty {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 12px;
-  }
+  .preview-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .preview-empty-icon { font-size: 38px; opacity: 0.2; }
+  .preview-empty-txt { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; text-align: center; padding: 0 28px; opacity: 0.4; }
 
-  .preview-empty-icon { font-size: 42px; opacity: 0.22; }
-  .preview-empty-txt {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--muted);
-    text-transform: uppercase;
-    text-align: center;
-    padding: 0 28px;
-    opacity: 0.45;
-  }
-
-  /* Story */
+  /* STORY — the actual 9:16 design */
   #story {
-    position: absolute; inset: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     display: none;
+    overflow: hidden;
   }
 
   #s-bg {
@@ -424,22 +309,30 @@
     width: 100%; height: 100%;
     object-fit: cover;
     object-position: center 25%;
+    transition: filter 0.5s ease;
   }
 
   #s-grad {
     position: absolute; inset: 0;
+    transition: background 0.5s ease;
+  }
+
+  #s-vignette {
+    position: absolute; inset: 0;
+    pointer-events: none;
   }
 
   #s-route {
     position: absolute;
     top: 48%; left: 50%;
-    transform: translate(-50%, -50%) rotate(-4deg);
+    transform-origin: center center;
     width: 78%; height: 78%;
     object-fit: contain;
     mix-blend-mode: screen;
-    transition: opacity 0.3s;
+    transition: all 0.4s ease;
   }
 
+  /* TOP */
   .s-top {
     position: absolute;
     top: 0; left: 0; right: 0;
@@ -449,157 +342,95 @@
 
   .s-eyebrow {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(7px,1.8vw,10px);
+    font-size: clamp(6px, 1.6vw, 9px);
     font-weight: 700;
     letter-spacing: 0.35em;
     text-transform: uppercase;
-    margin-bottom: 3%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
+    margin-bottom: 2.5%;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    transition: color 0.4s;
   }
 
-  .s-dot { width: 4px; height: 4px; border-radius: 50%; display: inline-block; }
+  .s-dot { width: 3px; height: 3px; border-radius: 50%; display: inline-block; transition: background 0.4s; }
 
-  .s-title {
+  #s-title {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(30px,8.5vw,58px);
-    letter-spacing: 0.1em;
-    line-height: 0.86;
+    line-height: 0.88;
+    transition: all 0.4s ease;
+    text-shadow: 0 0 40px rgba(252,76,2,0.2), 0 4px 20px rgba(0,0,0,0.9);
   }
 
-  .s-sub {
+  #s-subtitle {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(6px,1.5vw,9px);
+    font-size: clamp(5px, 1.4vw, 8px);
     letter-spacing: 0.3em;
     text-transform: uppercase;
     margin-top: 5px;
     opacity: 0.35;
+    transition: color 0.4s;
   }
 
-  .s-divider {
-    position: absolute;
-    left: 6%; right: 6%;
-    bottom: 33%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .s-div-line { flex: 1; height: 1px; }
+  /* DIVIDER */
+  .s-divider { position: absolute; left: 6%; right: 6%; bottom: 33%; display: flex; align-items: center; gap: 8px; }
+  .s-div-line { flex: 1; height: 1px; transition: background 0.4s; }
   .s-div-line.r { transform: scaleX(-1); }
 
-  .s-stats {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    padding: 0 6% 5%;
-  }
+  /* STATS */
+  .s-stats { position: absolute; bottom: 0; left: 0; right: 0; padding: 0 6% 4.5%; }
 
-  .s-main { text-align: center; margin-bottom: 2.5%; }
+  .s-main { text-align: center; margin-bottom: 2%; }
 
-  .s-main-val {
+  #s-dist {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(34px,10vw,72px);
+    font-size: clamp(32px, 9.5vw, 68px);
     line-height: 1;
     letter-spacing: 0.02em;
+    transition: color 0.4s;
   }
 
-  .s-main-unit {
+  #s-dist-lbl {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(7px,1.8vw,11px);
+    font-size: clamp(6px, 1.7vw, 10px);
     font-weight: 700;
     letter-spacing: 0.4em;
     text-transform: uppercase;
+    transition: color 0.4s;
   }
 
-  .s-row {
-    display: grid;
-    grid-template-columns: 1fr 1px 1fr 1px 1fr;
-    margin-bottom: 2.5%;
-  }
-
-  .s-vdiv { margin: 5px 0; }
-
-  .s-item { text-align: center; padding: 2.5% 2%; }
+  .s-row { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr; margin-bottom: 2%; }
+  .s-vdiv { margin: 4px 0; transition: background 0.4s; }
+  .s-item { text-align: center; padding: 2% 1.5%; }
 
   .s-val {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(13px,3.8vw,26px);
+    font-size: clamp(12px, 3.5vw, 24px);
     line-height: 1;
+    transition: color 0.4s;
   }
 
   .s-unit {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(5px,1.3vw,8px);
+    font-size: clamp(4px, 1.2vw, 7px);
     font-weight: 700;
     letter-spacing: 0.15em;
     margin-top: 1px;
+    transition: color 0.4s;
   }
 
-  .s-lbl {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(4px,1.1vw,7px);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    margin-top: 2px;
-    opacity: 0.3;
-  }
+  .s-lbl { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(4px, 1vw, 6px); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 1px; opacity: 0.28; }
 
-  .s-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 2.5%;
-  }
+  .s-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 2%; border-top: 1px solid rgba(255,255,255,0.05); }
+  .s-footer-l, .s-footer-txt { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(4px, 1.1vw, 7px); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.22; }
+  .s-footer-r { display: flex; align-items: center; gap: 3px; }
+  #s-fdot { width: 3px; height: 3px; border-radius: 50%; opacity: 0.45; transition: background 0.4s; }
 
-  .s-footer-l, .s-footer-txt {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(5px,1.2vw,7px);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    opacity: 0.25;
-  }
-
-  .s-footer-r { display: flex; align-items: center; gap: 4px; }
-  .s-footer-dot { width: 4px; height: 4px; border-radius: 50%; opacity: 0.45; }
-
-  /* Download */
-  .dl-btn {
-    width: 100%;
-    margin-top: 12px;
-    padding: 13px;
-    background: transparent;
-    border: 1px solid var(--orange-border);
-    border-radius: 10px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: var(--orange);
-    cursor: pointer;
-    transition: all 0.2s;
-    text-transform: uppercase;
-    display: none;
-  }
-
+  /* DOWNLOAD */
+  .dl-btn { width: 100%; margin-top: 10px; padding: 12px; background: transparent; border: 1px solid var(--orange-border); border-radius: 10px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--orange); cursor: pointer; transition: all 0.2s; text-transform: uppercase; display: none; }
   .dl-btn:hover { background: var(--orange-dim); border-color: var(--orange); }
 
-  /* Footer */
-  footer {
-    text-align: center;
-    padding: 28px;
-    border-top: 1px solid rgba(255,255,255,0.04);
-  }
-
-  footer p {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 9px;
-    letter-spacing: 4px;
-    color: rgba(255,255,255,0.13);
-    text-transform: uppercase;
-  }
-
+  /* FOOTER */
+  footer { text-align: center; padding: 24px; border-top: 1px solid rgba(255,255,255,0.03); }
+  footer p { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; letter-spacing: 4px; color: rgba(255,255,255,0.12); text-transform: uppercase; }
   footer strong { color: var(--orange); }
 </style>
 </head>
@@ -608,29 +439,26 @@
 <header>
   <div class="brand">SDK Digital Works</div>
   <h1>RIDE<br><em>RECAP</em></h1>
-  <div class="tagline">Maak van jouw rit een epic Instagram Story</div>
+  <div class="tagline">Turn your ride into an epic Instagram Story</div>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><div class="step-lbl">Ritfoto</div></div>
-    <div class="step"><div class="step-num">2</div><div class="step-lbl">Kaart</div></div>
+    <div class="step"><div class="step-num">1</div><div class="step-lbl">Photo</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-lbl">Map</div></div>
     <div class="step"><div class="step-num">3</div><div class="step-lbl">Stats</div></div>
-    <div class="step"><div class="step-num">4</div><div class="step-lbl">Stijl</div></div>
-    <div class="step"><div class="step-num">5</div><div class="step-lbl">Genereer</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-lbl">Vibe</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-lbl">Generate</div></div>
   </div>
 </header>
 
 <main>
   <div>
     <div class="panel">
-      <div class="panel-title">Jouw materiaal</div>
+      <div class="panel-title">Your material</div>
 
       <div class="upload-zone" id="z-photo" ondragover="drag(event,this)" ondragleave="undrag(this)" ondrop="drop(event,'photo')">
         <input type="file" accept="image/*" onchange="pick(event,'photo')">
         <div class="upload-inner">
           <span class="u-icon">📸</span>
-          <div class="u-text">
-            <span class="u-name">Epic Ritfoto</span>
-            <span class="u-hint">Jouw beste foto van de rit</span>
-          </div>
+          <div class="u-text"><span class="u-name">Ride Photo</span><span class="u-hint">Your best shot from the ride</span></div>
           <span class="u-check">✓</span>
         </div>
         <img class="u-thumb" id="th-photo">
@@ -640,10 +468,7 @@
         <input type="file" accept="image/*" onchange="pick(event,'map')">
         <div class="upload-inner">
           <span class="u-icon">🗺️</span>
-          <div class="u-text">
-            <span class="u-name">Strava Kaart</span>
-            <span class="u-hint">Screenshot van je routekaart</span>
-          </div>
+          <div class="u-text"><span class="u-name">Strava Map</span><span class="u-hint">Screenshot of your route map</span></div>
           <span class="u-check">✓</span>
         </div>
         <img class="u-thumb" id="th-map">
@@ -653,59 +478,55 @@
         <input type="file" accept="image/*" onchange="pick(event,'stats')">
         <div class="upload-inner">
           <span class="u-icon">📊</span>
-          <div class="u-text">
-            <span class="u-name">Strava Stats</span>
-            <span class="u-hint">Screenshot van je activiteitscijfers</span>
-          </div>
+          <div class="u-text"><span class="u-name">Strava Stats</span><span class="u-hint">Screenshot of your activity stats</span></div>
           <span class="u-check">✓</span>
         </div>
         <img class="u-thumb" id="th-stats">
       </div>
 
-      <!-- Style prompt -->
-      <div class="prompt-box">
-        <span class="prompt-label">✦ Stijl prompt — beschrijf de vibe</span>
-        <textarea class="prompt-input" id="style-prompt" placeholder="bv. donker en minimalistisch, nachtrit vibe..."></textarea>
-        <div class="prompt-examples">
-          <span class="prompt-chip" onclick="setPrompt('donker cinematisch, nacht vibe')">🌙 Nacht vibe</span>
-          <span class="prompt-chip" onclick="setPrompt('zonsondergang warm oranje goud retro')">🌅 Zonsondergang</span>
-          <span class="prompt-chip" onclick="setPrompt('minimalistisch wit clean modern')">◻ Minimaal</span>
-          <span class="prompt-chip" onclick="setPrompt('brutaal ruw zwart contrast krachtig')">⚡ Brutaal</span>
-          <span class="prompt-chip" onclick="setPrompt('neon cyberpunk elektrisch blauw')">💜 Neon</span>
+      <div class="prompt-section">
+        <span class="prompt-label">✦ Tell your story</span>
+        <p class="prompt-hint">Describe the vibe of your ride in your own language. The AI will craft the perfect story.</p>
+        <textarea class="prompt-input" id="style-prompt" placeholder="e.g. Sunday morning with the boys, golden hour, pure freedom..."></textarea>
+        <div class="prompt-chips">
+          <span class="chip" onclick="setPrompt('Sunday with the boys, sunset, epic freedom, legendary ride')">🌅 Sunday Epic</span>
+          <span class="chip" onclick="setPrompt('Nachtrit, alleen op de weg, donker en mysterieus, hardcore')">🌙 Nachtrit</span>
+          <span class="chip" onclick="setPrompt('Brutal training, rain, solo grind, no mercy, dark and raw')">⚡ Brutal</span>
+          <span class="chip" onclick="setPrompt('Sortie du dimanche, coucher de soleil, liberté totale')">🇫🇷 Dimanche</span>
+          <span class="chip" onclick="setPrompt('Minimal and clean, white light, pure speed, modern athlete')">◻ Minimal</span>
+          <span class="chip" onclick="setPrompt('Retro cycling vibes, vintage poster feel, old school heroic')">🎞️ Retro</span>
         </div>
       </div>
 
-      <!-- Stats readout -->
       <div class="stats-box" id="stats-box">
-        <div class="stats-box-title">✓ Herkende stats — pas aan indien nodig</div>
+        <div class="stats-box-title">✓ Detected stats — edit if needed</div>
         <div class="stats-fields">
-          <div class="sf"><label>Afstand (km)</label><input type="text" id="f-dist" placeholder="91.55" oninput="liveUpdate()"></div>
-          <div class="sf"><label>Tijd</label><input type="text" id="f-time" placeholder="3:02:37" oninput="liveUpdate()"></div>
-          <div class="sf"><label>Gem. Snelheid</label><input type="text" id="f-avg" placeholder="30.1" oninput="liveUpdate()"></div>
-          <div class="sf"><label>Max. Snelheid</label><input type="text" id="f-max" placeholder="51.6" oninput="liveUpdate()"></div>
+          <div class="sf"><label>Distance (km)</label><input type="text" id="f-dist" placeholder="91.55" oninput="liveUpdate()"></div>
+          <div class="sf"><label>Time</label><input type="text" id="f-time" placeholder="3:02:37" oninput="liveUpdate()"></div>
+          <div class="sf"><label>Avg Speed</label><input type="text" id="f-avg" placeholder="30.1" oninput="liveUpdate()"></div>
+          <div class="sf"><label>Max Speed</label><input type="text" id="f-max" placeholder="51.6" oninput="liveUpdate()"></div>
         </div>
       </div>
 
-      <button class="gen-btn" id="gen-btn" onclick="generate()" disabled>
-        Genereer Epic Story
-      </button>
+      <button class="gen-btn" id="gen-btn" onclick="generate()" disabled>Generate Epic Story</button>
       <div class="status" id="status"></div>
     </div>
   </div>
 
-  <!-- Preview -->
+  <!-- PREVIEW -->
   <div class="preview-wrap">
-    <div class="preview-label">Live voorbeeld</div>
+    <div class="preview-label">Live preview</div>
     <div class="preview-box">
       <div class="preview-empty" id="empty-state">
         <div class="preview-empty-icon">🚴</div>
-        <div class="preview-empty-txt">Upload je foto's<br>om te starten</div>
+        <div class="preview-empty-txt">Upload your photos<br>to get started</div>
       </div>
 
       <div id="story">
         <img id="s-bg" src="" alt="">
         <div id="s-grad"></div>
-        <img id="s-route" src="" alt="">
+        <div id="s-vignette"></div>
+        <img id="s-route" src="" alt="" style="display:none">
 
         <div class="s-top">
           <div class="s-eyebrow" id="s-eyebrow">
@@ -713,44 +534,44 @@
             <span id="s-date"></span>
             <span class="s-dot" id="s-dot2"></span>
           </div>
-          <div class="s-title" id="s-title">RIDE<br>RECAP</div>
-          <div class="s-sub">Maldegem — Knokke-Heist Loop</div>
+          <div id="s-title" style="font-size:clamp(28px,8vw,54px);letter-spacing:8px;color:#fff;">RIDE<br>RECAP</div>
+          <div id="s-subtitle" style="color:rgba(255,255,255,0.35);">Your epic ride</div>
         </div>
 
         <div class="s-divider">
-          <div class="s-div-line" id="s-divl"></div>
-          <span style="font-size:11px;opacity:0.6">🚴</span>
-          <div class="s-div-line r" id="s-divr"></div>
+          <div class="s-div-line" id="s-divl" style="background:linear-gradient(to right, transparent, rgba(252,76,2,0.4))"></div>
+          <span style="font-size:10px;opacity:0.5">🚴</span>
+          <div class="s-div-line r" id="s-divr" style="background:linear-gradient(to right, transparent, rgba(252,76,2,0.4))"></div>
         </div>
 
         <div class="s-stats">
           <div class="s-main">
-            <div class="s-main-val" id="s-dist">—</div>
-            <div class="s-main-unit" id="s-dist-unit">Kilometer</div>
+            <div id="s-dist" style="color:#fff;">—</div>
+            <div id="s-dist-lbl" style="color:#FC4C02;">Kilometer</div>
           </div>
           <div class="s-row">
             <div class="s-item">
-              <div class="s-val" id="s-time" style="font-size:clamp(11px,3.2vw,20px)">—</div>
-              <div class="s-unit" id="s-time-unit">HH:MM</div>
-              <div class="s-lbl">Tijd</div>
+              <div class="s-val" id="s-time" style="color:#fff;font-size:clamp(10px,3vw,20px)">—</div>
+              <div class="s-unit" id="s-time-unit" style="color:#FC4C02">HH:MM</div>
+              <div class="s-lbl">Time</div>
             </div>
-            <div class="s-vdiv" id="s-vd1"></div>
+            <div class="s-vdiv" id="s-vd1" style="background:rgba(252,76,2,0.2)"></div>
             <div class="s-item">
-              <div class="s-val" id="s-avg">—</div>
-              <div class="s-unit" id="s-avg-unit">km/u</div>
-              <div class="s-lbl">Gem. Snelheid</div>
+              <div class="s-val" id="s-avg" style="color:#fff">—</div>
+              <div class="s-unit" id="s-avg-unit" style="color:#FC4C02">km/h</div>
+              <div class="s-lbl">Avg Speed</div>
             </div>
-            <div class="s-vdiv" id="s-vd2"></div>
+            <div class="s-vdiv" id="s-vd2" style="background:rgba(252,76,2,0.2)"></div>
             <div class="s-item">
-              <div class="s-val" id="s-max">—</div>
-              <div class="s-unit" id="s-max-unit">km/u</div>
-              <div class="s-lbl">Max. Snelheid</div>
+              <div class="s-val" id="s-max" style="color:#fff">—</div>
+              <div class="s-unit" id="s-max-unit" style="color:#FC4C02">km/h</div>
+              <div class="s-lbl">Max Speed</div>
             </div>
           </div>
-          <div class="s-footer" id="s-footer">
-            <div class="s-footer-l">via Strava</div>
+          <div class="s-footer">
+            <div class="s-footer-l" id="s-footer-tag">via Strava</div>
             <div class="s-footer-r">
-              <div class="s-footer-dot" id="s-fdot"></div>
+              <div id="s-fdot" style="background:#FC4C02"></div>
               <div class="s-footer-txt">SDK Digital Works</div>
             </div>
           </div>
@@ -758,63 +579,30 @@
       </div>
     </div>
 
-    <button class="dl-btn" id="dl-btn" onclick="downloadStory()">⬇ Download als PNG</button>
+    <button class="dl-btn" id="dl-btn" onclick="downloadStory()">⬇ Download as PNG (1080×1920)</button>
   </div>
 </main>
 
 <footer>
-  <p>Gemaakt door <strong>SDK Digital Works</strong> · Design That Works</p>
+  <p>Made by <strong>SDK Digital Works</strong> · Design That Works</p>
 </footer>
 
 <script>
   const uploads = { photo: null, map: null, stats: null };
-  let currentStyle = getDefaultStyle();
+  const currentStats = { distance: '', time: '', avg: '', max: '' };
 
-  function getDefaultStyle() {
-    return {
-      primaryColor: '#FC4C02',
-      accentColor: '#ffffff',
-      bgGradient: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.93) 78%, rgba(0,0,0,0.97) 100%)',
-      titleColor: '#ffffff',
-      titleShadow: '0 0 50px rgba(252,76,2,0.2), 0 4px 20px rgba(0,0,0,0.9)',
-      statColor: '#ffffff',
-      labelColor: '#FC4C02',
-      dividerColor: 'rgba(252,76,2,0.4)',
-      routeOpacity: '0.55',
-      routeGlow: 'drop-shadow(0 0 5px #FC4C02) drop-shadow(0 0 16px rgba(252,76,2,0.6)) brightness(1.1)',
-    };
-  }
-
-  function applyStyle(style) {
-    currentStyle = { ...getDefaultStyle(), ...style };
-    const s = currentStyle;
-    document.getElementById('s-grad').style.background = s.bgGradient;
-    document.getElementById('s-title').style.color = s.titleColor;
-    document.getElementById('s-title').style.textShadow = s.titleShadow;
-    document.getElementById('s-dist').style.color = s.statColor;
-    document.getElementById('s-time').style.color = s.statColor;
-    document.getElementById('s-avg').style.color = s.statColor;
-    document.getElementById('s-max').style.color = s.statColor;
-    document.getElementById('s-dist-unit').style.color = s.labelColor;
-    document.getElementById('s-time-unit').style.color = s.labelColor;
-    document.getElementById('s-avg-unit').style.color = s.labelColor;
-    document.getElementById('s-max-unit').style.color = s.labelColor;
-    document.getElementById('s-eyebrow').style.color = s.primaryColor;
-    document.getElementById('s-dot1').style.background = s.primaryColor;
-    document.getElementById('s-dot2').style.background = s.primaryColor;
-    document.getElementById('s-divl').style.background = `linear-gradient(to right, transparent, ${s.dividerColor})`;
-    document.getElementById('s-divr').style.background = `linear-gradient(to right, transparent, ${s.dividerColor})`;
-    document.getElementById('s-vd1').style.background = s.dividerColor;
-    document.getElementById('s-vd2').style.background = s.dividerColor;
-    document.getElementById('s-fdot').style.background = s.primaryColor;
-    const route = document.getElementById('s-route');
-    route.style.opacity = s.routeOpacity;
-    route.style.filter = s.routeGlow;
-  }
-
-  function setPrompt(text) {
-    document.getElementById('style-prompt').value = text;
-  }
+  // Default style
+  const defaultStyle = {
+    primary: '#FC4C02',
+    accent: '#ffffff',
+    photoFilter: 'brightness(0.85) contrast(1.1) saturate(1.2)',
+    gradient: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.0) 38%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.94) 80%, rgba(0,0,0,0.98) 100%)',
+    routeOpacity: 0.55,
+    routeScale: 1.1,
+    routeRotation: -4,
+    routeGlow: 'drop-shadow(0 0 5px #FC4C02) drop-shadow(0 0 14px rgba(252,76,2,0.55)) brightness(1.1)',
+    vignette: 'inset 0 0 80px rgba(0,0,0,0.5)',
+  };
 
   function drag(e, el) { e.preventDefault(); el.classList.add('drag'); }
   function undrag(el) { el.classList.remove('drag'); }
@@ -823,9 +611,7 @@
     document.getElementById('z-' + type).classList.remove('drag');
     if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0], type);
   }
-  function pick(e, type) {
-    if (e.target.files[0]) processFile(e.target.files[0], type);
-  }
+  function pick(e, type) { if (e.target.files[0]) processFile(e.target.files[0], type); }
 
   function processFile(file, type) {
     const reader = new FileReader();
@@ -846,7 +632,9 @@
   function showStory() {
     document.getElementById('empty-state').style.display = 'none';
     document.getElementById('story').style.display = 'block';
-    document.getElementById('s-grad').style.background = currentStyle.bgGradient;
+    document.getElementById('s-bg').style.filter = defaultStyle.photoFilter;
+    document.getElementById('s-grad').style.background = defaultStyle.gradient;
+    document.getElementById('s-vignette').style.boxShadow = defaultStyle.vignette;
     const now = new Date();
     document.getElementById('s-date').textContent =
       `${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;
@@ -856,7 +644,9 @@
     document.getElementById('gen-btn').disabled = !(uploads.photo && uploads.map);
   }
 
-  // Extract orange GPS line from map
+  function setPrompt(text) { document.getElementById('style-prompt').value = text; }
+
+  // Extract orange GPS line — improved with larger dilation
   function processMap(src) {
     const img = new Image();
     img.onload = () => {
@@ -868,48 +658,61 @@
       const d = id.data;
       const w = c.width, h = c.height;
 
-      // Detect orange pixels
+      // Detect orange pixels — broader range
       const mask = new Uint8Array(w * h);
       for (let i = 0; i < d.length; i += 4) {
         const r = d[i], g = d[i+1], b = d[i+2];
-        mask[i/4] = (r > 150 && g > 30 && g < 190 && b < 110 && r > g + 20 && r > b + 60) ? 1 : 0;
+        const isOrange = r > 140 && g > 25 && g < 200 && b < 120 && r > g + 15 && r > b + 55;
+        mask[i/4] = isOrange ? 1 : 0;
       }
 
-      // Dilate to fill gaps — radius 5 for smooth line
+      // Dilate with radius 6 to fill all gaps
       const dilated = new Uint8Array(w * h);
-      const radius = 5;
+      const radius = 6;
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
           let found = false;
           outer: for (let dy = -radius; dy <= radius; dy++) {
             for (let dx = -radius; dx <= radius; dx++) {
+              if (dx*dx + dy*dy > radius*radius) continue;
               const nx = x+dx, ny = y+dy;
-              if (nx>=0 && nx<w && ny>=0 && ny<h && mask[ny*w+nx]) { found=true; break outer; }
+              if (nx >= 0 && nx < w && ny >= 0 && ny < h && mask[ny*w+nx]) { found = true; break outer; }
             }
           }
           dilated[y*w+x] = found ? 1 : 0;
         }
       }
 
-      // Build output
+      // Build transparent PNG with only orange line
       const out = new Uint8ClampedArray(w * h * 4);
       for (let i = 0; i < w * h; i++) {
-        const o = i * 4;
-        if (dilated[i]) { out[o]=252; out[o+1]=76; out[o+2]=2; out[o+3]=220; }
+        if (dilated[i]) {
+          out[i*4] = 252; out[i*4+1] = 76; out[i*4+2] = 2; out[i*4+3] = 215;
+        }
       }
 
       ctx.putImageData(new ImageData(out, w, h), 0, 0);
       const routeImg = document.getElementById('s-route');
       routeImg.src = c.toDataURL('image/png');
-      routeImg.style.opacity = currentStyle.routeOpacity;
-      routeImg.style.filter = currentStyle.routeGlow;
+      routeImg.style.display = 'block';
+      applyRouteStyle(defaultStyle);
     };
     img.src = src;
   }
 
-  // Read stats via Claude API (Netlify function)
+  function applyRouteStyle(style) {
+    const route = document.getElementById('s-route');
+    const opacity = style.routeOpacity || 0.55;
+    const scale = style.routeScale || 1.1;
+    const rotation = style.routeRotation || -4;
+    route.style.opacity = opacity;
+    route.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(${scale})`;
+    route.style.filter = style.routeGlow || defaultStyle.routeGlow;
+  }
+
+  // Read stats via Claude API
   async function readStats(src) {
-    setStatus('Stats herkennen via AI...');
+    setStatus('Reading stats via AI...');
     try {
       const base64 = src.split(',')[1];
       const mediaType = src.split(';')[0].split(':')[1];
@@ -920,19 +723,20 @@
         body: JSON.stringify({ action: 'extract_stats', imageBase64: base64, mediaType })
       });
 
+      if (!res.ok) throw new Error('API error');
       const data = await res.json();
       const stats = data.stats || {};
 
-      if (stats.distance) document.getElementById('f-dist').value = stats.distance;
-      if (stats.time || stats.moving_time) document.getElementById('f-time').value = stats.time || stats.moving_time;
-      if (stats.avg_speed) document.getElementById('f-avg').value = stats.avg_speed;
-      if (stats.max_speed) document.getElementById('f-max').value = stats.max_speed;
+      if (stats.distance) { document.getElementById('f-dist').value = stats.distance; currentStats.distance = stats.distance; }
+      if (stats.time) { document.getElementById('f-time').value = stats.time; currentStats.time = stats.time; }
+      if (stats.avg_speed) { document.getElementById('f-avg').value = stats.avg_speed; currentStats.avg = stats.avg_speed; }
+      if (stats.max_speed) { document.getElementById('f-max').value = stats.max_speed; currentStats.max = stats.max_speed; }
 
       document.getElementById('stats-box').classList.add('show');
       liveUpdate();
-      setStatus('✓ Stats herkend — pas aan indien nodig');
+      setStatus('✓ Stats detected — edit if needed');
     } catch(e) {
-      setStatus('Stats upload gelukt — vul aan indien nodig');
+      setStatus('Stats uploaded — fill in manually if needed');
       document.getElementById('stats-box').classList.add('show');
     }
   }
@@ -948,27 +752,111 @@
     if (max) document.getElementById('s-max').textContent = max;
   }
 
+  // Apply full story config from AI
+  function applyConfig(config) {
+    if (!config) return;
+
+    const c = config.colors || {};
+    const t = config.typography || {};
+    const cw = config.copywriting || {};
+    const l = config.layout || {};
+
+    // Photo filter
+    if (config.photoFilter) document.getElementById('s-bg').style.filter = config.photoFilter;
+
+    // Gradient
+    if (config.gradient) document.getElementById('s-grad').style.background = config.gradient;
+
+    // Vignette
+    if (config.vignette) document.getElementById('s-vignette').style.boxShadow = config.vignette;
+
+    // Title
+    const titleEl = document.getElementById('s-title');
+    if (config.rideTitle) titleEl.innerHTML = config.rideTitle.replace(' ', '<br>');
+    if (t.titleSize) titleEl.style.fontSize = t.titleSize;
+    if (t.titleTracking) titleEl.style.letterSpacing = t.titleTracking;
+    if (c.accent) titleEl.style.color = c.accent;
+
+    // Subtitle
+    if (config.rideSubtitle) document.getElementById('s-subtitle').textContent = config.rideSubtitle;
+    if (c.accent) document.getElementById('s-subtitle').style.color = c.accent;
+
+    // Eyebrow & dots
+    const eyebrow = document.getElementById('s-eyebrow');
+    if (c.primary) { eyebrow.style.color = c.primary; document.getElementById('s-dot1').style.background = c.primary; document.getElementById('s-dot2').style.background = c.primary; }
+    if (cw.eyebrow) document.getElementById('s-date').textContent = cw.eyebrow;
+
+    // Dividers
+    if (c.primary) {
+      const divColor = `rgba(${hexToRgb(c.primary)},0.4)`;
+      document.getElementById('s-divl').style.background = `linear-gradient(to right, transparent, ${divColor})`;
+      document.getElementById('s-divr').style.background = `linear-gradient(to right, transparent, ${divColor})`;
+      document.getElementById('s-vd1').style.background = divColor;
+      document.getElementById('s-vd2').style.background = divColor;
+      document.getElementById('s-fdot').style.background = c.primary;
+    }
+
+    // Stats colors
+    const statEls = ['s-dist', 's-time', 's-avg', 's-max'];
+    statEls.forEach(id => { if (c.accent) document.getElementById(id).style.color = c.accent; });
+    const unitEls = ['s-dist-lbl', 's-time-unit', 's-avg-unit', 's-max-unit'];
+    unitEls.forEach(id => { if (c.primary) document.getElementById(id).style.color = c.primary; });
+
+    // Labels in detected language
+    if (cw.distanceLabel) document.getElementById('s-dist-lbl').textContent = cw.distanceLabel;
+    if (cw.timeLabel) document.getElementById('s-time-unit').textContent = cw.timeLabel;
+    if (cw.avgLabel) document.getElementById('s-avg-unit').textContent = cw.avgLabel;
+    if (cw.maxLabel) document.getElementById('s-max-unit').textContent = cw.maxLabel;
+    if (cw.footerTag) document.getElementById('s-footer-tag').textContent = cw.footerTag;
+
+    // Route
+    applyRouteStyle({
+      routeOpacity: l.routeOpacity || 0.55,
+      routeScale: l.routeScale || 1.1,
+      routeRotation: l.routeRotation || -4,
+      routeGlow: c.primary ? `drop-shadow(0 0 5px ${c.primary}) drop-shadow(0 0 14px ${c.primary}88) brightness(1.1)` : defaultStyle.routeGlow,
+    });
+
+    liveUpdate();
+  }
+
+  function hexToRgb(hex) {
+    const r = parseInt(hex.slice(1,3),16);
+    const g = parseInt(hex.slice(3,5),16);
+    const b = parseInt(hex.slice(5,7),16);
+    return `${r},${g},${b}`;
+  }
+
   async function generate() {
     const btn = document.getElementById('gen-btn');
     btn.disabled = true;
     btn.classList.add('loading');
-    btn.textContent = 'Genereren...';
+    btn.textContent = 'Generating...';
 
     const prompt = document.getElementById('style-prompt').value.trim();
+    const stats = {
+      distance: document.getElementById('f-dist').value || '—',
+      time: document.getElementById('f-time').value || '—',
+      avg_speed: document.getElementById('f-avg').value || '—',
+      max_speed: document.getElementById('f-max').value || '—',
+      elevation: '—'
+    };
 
-    // Generate style from prompt if provided
     if (prompt) {
-      setStatus('Stijl genereren via AI...');
+      setStatus('Crafting your story with AI...');
       try {
         const res = await fetch('/.netlify/functions/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'generate_style', stylePrompt: prompt })
+          body: JSON.stringify({ action: 'generate_story', stylePrompt: prompt, stats })
         });
-        const data = await res.json();
-        if (data.style) applyStyle(data.style);
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data.config) applyConfig(data.config);
+        }
       } catch(e) {
-        console.log('Style generation failed, using default');
+        console.error('Style generation error:', e);
       }
     }
 
@@ -977,38 +865,55 @@
     document.getElementById('dl-btn').style.display = 'block';
 
     btn.classList.remove('loading');
-    btn.textContent = 'Opnieuw Genereren';
+    btn.textContent = 'Generate Again';
     btn.disabled = false;
-    setStatus('✓ Klaar om te posten! 🔥');
+    setStatus('✓ Ready to post! 🔥');
   }
 
   function setStatus(msg) { document.getElementById('status').textContent = msg; }
 
-  // Download as PNG using html2canvas
+  // Download as proper 1080x1920 PNG
   async function downloadStory() {
-    setStatus('PNG genereren...');
+    setStatus('Generating PNG...');
     const storyEl = document.getElementById('story');
+
     try {
+      // Capture at exact preview dimensions
+      const previewBox = document.querySelector('.preview-box');
+      const previewWidth = previewBox.offsetWidth;
+      const previewHeight = previewBox.offsetHeight;
+
       const canvas = await html2canvas(storyEl, {
         useCORS: true,
         allowTaint: true,
-        scale: 3,
-        width: storyEl.offsetWidth,
-        height: storyEl.offsetHeight,
-        backgroundColor: null,
+        scale: 1080 / previewWidth,
+        width: previewWidth,
+        height: previewHeight,
+        windowWidth: previewWidth,
+        windowHeight: previewHeight,
+        backgroundColor: '#000000',
+        logging: false,
       });
+
+      // Ensure exact 1080x1920
+      const output = document.createElement('canvas');
+      output.width = 1080;
+      output.height = 1920;
+      const ctx = output.getContext('2d');
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, 1080, 1920);
+      ctx.drawImage(canvas, 0, 0, 1080, 1920);
+
       const link = document.createElement('a');
       link.download = `ride-recap-${Date.now()}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.href = output.toDataURL('image/png', 1.0);
       link.click();
-      setStatus('✓ Download gestart!');
+      setStatus('✓ Download started!');
     } catch(e) {
-      setStatus('Download mislukt — maak een screenshot');
+      console.error(e);
+      setStatus('Download failed — try a screenshot');
     }
   }
-
-  // Init style
-  applyStyle(getDefaultStyle());
 </script>
 </body>
 </html>
