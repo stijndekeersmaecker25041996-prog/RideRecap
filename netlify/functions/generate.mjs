@@ -5,9 +5,15 @@ const client = new Anthropic({
 });
 
 export const handler = async (event) => {
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: "Method not allowed" };
+  if (event.httpMethod === "OPTIONS") {
+    return {
+      statusCode: 200,
+      headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Content-Type" },
+      body: "",
+    };
   }
+
+  if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method not allowed" };
 
   const headers = {
     "Access-Control-Allow-Origin": "*",
@@ -15,129 +21,118 @@ export const handler = async (event) => {
     "Content-Type": "application/json",
   };
 
-  if (event.httpMethod === "OPTIONS") {
-    return { statusCode: 200, headers, body: "" };
-  }
-
   try {
     const { action, imageBase64, mediaType, stylePrompt, stats } = JSON.parse(event.body);
 
-    // ACTION 1: Extract stats from Strava screenshot
     if (action === "extract_stats") {
       const response = await client.messages.create({
         model: "claude-sonnet-4-6",
-        max_tokens: 500,
+        max_tokens: 400,
         messages: [{
           role: "user",
           content: [
-            {
-              type: "image",
-              source: { type: "base64", media_type: mediaType, data: imageBase64 }
-            },
+            { type: "image", source: { type: "base64", media_type: mediaType, data: imageBase64 } },
             {
               type: "text",
-              text: `Extract the Strava activity stats from this screenshot. Return ONLY a valid JSON object, no markdown, no explanation:
-{
-  "distance": "91.55",
-  "time": "3:02:37",
-  "avg_speed": "30.1",
-  "max_speed": "51.6",
-  "elevation": "50"
-}
-Use exact values from the image. Numbers only, no units. Empty string if not visible.`
+              text: `Extract Strava activity stats. Return ONLY raw JSON:
+{"distance":"82.56","time":"2:47:11","avg_speed":"29.6","max_speed":"","elevation":"6"}
+STRICT RULES:
+- Numbers only, dot decimal separator
+- Empty string "" if NOT explicitly shown
+- max_speed: ONLY if "Max. snelheid" or "Max speed" label is visible — otherwise ""
+- distance: the km number shown
+- time: moving time (beweegtijd) in H:MM:SS
+- avg_speed: gem. snelheid value
+- elevation: hoogteverschil/elevation gain number only`
             }
           ]
         }]
       });
 
-      const text = response.content[0].text.trim();
-      let parsedStats;
-      try {
-        parsedStats = JSON.parse(text.replace(/```json|```/g, "").trim());
-      } catch {
-        parsedStats = { distance: "", time: "", avg_speed: "", max_speed: "", elevation: "" };
-      }
-
-      return { statusCode: 200, headers, body: JSON.stringify({ stats: parsedStats }) };
+      const text = response.content[0].text.trim().replace(/```json|```/g, "").trim();
+      let s;
+      try { s = JSON.parse(text); }
+      catch { s = { distance:"", time:"", avg_speed:"", max_speed:"", elevation:"" }; }
+      return { statusCode: 200, headers, body: JSON.stringify({ stats: s }) };
     }
 
-    // ACTION 2: Generate full story config from prompt + stats
     if (action === "generate_story") {
       const response = await client.messages.create({
         model: "claude-sonnet-4-6",
-        max_tokens: 1500,
+        max_tokens: 2000,
         messages: [{
           role: "user",
-          content: `You are a creative director specializing in epic cycling sports graphics and storytelling.
+          content: `You are the world's best cycling content creative director. You create viral Instagram Stories that make people stop scrolling.
 
-A cyclist wants to create an epic Instagram Story about their ride. Their style prompt: "${stylePrompt}"
+Cyclist's story: "${stylePrompt}"
+Stats: ${stats.distance}km · ${stats.time} · avg ${stats.avg_speed}km/h${stats.max_speed ? ' · max '+stats.max_speed+'km/h' : ''} · ${stats.elevation}m elevation
 
-Their ride stats:
-- Distance: ${stats.distance} km
-- Time: ${stats.time}
-- Avg speed: ${stats.avg_speed} km/h
-- Max speed: ${stats.max_speed} km/h
-- Elevation: ${stats.elevation} m
+LANGUAGE: Detect the language from the prompt. If they say "in English/en français/in het Nederlands" → use that. Otherwise use the prompt's language. ALL text must be in ONE language.
 
-IMPORTANT: Detect the language from the prompt and respond in that same language for all text content.
+LAYOUT SYSTEM - Pick ONE that best fits the mood:
+- "cinematic": title huge top, stats minimal bottom strip, route centered large
+- "editorial": title left-aligned bold, stats grid right side, modern magazine feel  
+- "minimal": tiny title top center, massive distance number dominates center, sparse
+- "raw": title bottom, stats top strip, inverted hierarchy, underground feel
+- "story": title mid-screen, stats split top and bottom, immersive storytelling
 
-Generate a complete story configuration. Return ONLY valid JSON, no markdown:
+INSTAGRAM 2026 TRENDS - apply based on mood:
+- High contrast dark photography
+- Film grain authenticity
+- Editorial oversized type
+- Negative space as design element
+- Color grading that tells a story
+- Single dominant accent color
 
+ROUTE LINE: Default is the prompt's primary color. If user mentions specific route color/style → use that exact color. If "transparant" → lower opacity to 0.3. If "licht" (light) → opacity 0.35. Normal → 0.6.
+
+PHOTO FILTERS - be dramatic and cinematic:
+- Dark/brutal/night → "brightness(0.5) contrast(1.6) saturate(0.5)"
+- Golden/sunset → "brightness(0.85) contrast(1.15) saturate(1.7) sepia(0.2)"  
+- Rain/moody → "brightness(0.55) contrast(1.5) saturate(0.4) hue-rotate(190deg)"
+- Retro/vintage → "brightness(0.72) contrast(1.1) saturate(0.75) sepia(0.45)"
+- Minimal/clean → "brightness(0.95) contrast(1.1) saturate(0.85)"
+- B&W → "brightness(0.75) contrast(1.5) saturate(0) grayscale(1)"
+- Neon/cyber → "brightness(0.65) contrast(1.5) saturate(2.5) hue-rotate(250deg)"
+- Epic/legendary → "brightness(0.68) contrast(1.4) saturate(1.35) sepia(0.08)"
+- Morning/mist → "brightness(1.0) contrast(0.95) saturate(0.8) sepia(0.15)"
+
+Return ONLY raw JSON — no markdown, no backticks, no explanation:
 {
-  "rideTitle": "Epic name for this ride in detected language (max 2 words, ALL CAPS, punchy)",
-  "rideSubtitle": "Short poetic subtitle in detected language (max 5 words)",
-  "mood": "one word mood description",
-  "language": "detected language code (en/nl/fr/de/es/etc)",
-  
-  "colors": {
-    "primary": "#FC4C02",
-    "accent": "#ffffff",
-    "glow": "rgba(252,76,2,0.6)"
-  },
-  
-  "photoFilter": "CSS filter string applied over the photo (e.g. 'brightness(0.7) contrast(1.3) saturate(1.5)' or 'brightness(0.5) contrast(1.4) hue-rotate(200deg) saturate(0.8)' etc)",
-  
-  "gradient": "CSS gradient for overlay (dark at top and bottom, transparent in middle)",
-  
-  "typography": {
-    "titleSize": "font size like 72px or 88px",
-    "titleTracking": "letter spacing like 6px or 12px",
-    "titleWeight": "normal or bold",
-    "titleStyle": "uppercase poetic word describing the font energy"
-  },
-  
-  "layout": {
-    "routeOpacity": 0.6,
-    "routeScale": 1.1,
-    "routeRotation": -4,
-    "statsPosition": "bottom",
-    "showElevation": true
-  },
-  
-  "copywriting": {
-    "eyebrow": "Short location/date line in detected language",
-    "distanceLabel": "Word for distance in detected language",
-    "timeLabel": "Word for time in detected language", 
-    "avgLabel": "Short avg speed label",
-    "maxLabel": "Short max speed label",
-    "elevLabel": "Short elevation label",
-    "footerTag": "Short epic tagline in detected language (max 4 words)",
-    "brandLine": "SDK Digital Works"
-  },
-
-  "vignette": "CSS box-shadow for inner vignette effect"
+  "language": "nl",
+  "layout": "cinematic",
+  "rideTitle": "OCHTEND GLORIE",
+  "rideSubtitle": "Met de bro's op het asfalt",
+  "eyebrow": "Maldegem · 31.05.2026",
+  "footerTag": "Elke kilometer telt",
+  "distanceLabel": "Kilometer",
+  "timeLabel": "Tijd",
+  "avgLabel": "Gem.",
+  "maxLabel": "Max.",
+  "elevLabel": "Hoogte",
+  "primaryColor": "#FC4C02",
+  "secondaryColor": "#ffffff",
+  "textColor": "#ffffff",
+  "photoFilter": "brightness(0.75) contrast(1.25) saturate(1.3) sepia(0.1)",
+  "grainIntensity": 0.05,
+  "overlayGradient": "linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.0) 35%, rgba(0,0,0,0.0) 55%, rgba(0,0,0,0.8) 72%, rgba(0,0,0,0.97) 90%, rgba(0,0,0,1.0) 100%)",
+  "routeColor": "#FC4C02",
+  "routeOpacity": 0.6,
+  "routeRotation": -4,
+  "routeScale": 1.1,
+  "vignetteIntensity": 0.6,
+  "titleSize": "clamp(32px,9vw,62px)",
+  "titleTracking": "8px",
+  "titleAlign": "center",
+  "mood": "epic"
 }`
         }]
       });
 
-      const text = response.content[0].text.trim();
+      const text = response.content[0].text.trim().replace(/```json|```/g, "").trim();
       let config;
-      try {
-        config = JSON.parse(text.replace(/```json|```/g, "").trim());
-      } catch {
-        config = null;
-      }
-
+      try { config = JSON.parse(text); }
+      catch { config = null; }
       return { statusCode: 200, headers, body: JSON.stringify({ config }) };
     }
 
