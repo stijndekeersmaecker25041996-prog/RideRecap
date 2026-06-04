@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RIDE RECAP — Epic Story Generator · SDK Digital Works</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap');
 
@@ -20,138 +19,31 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: #fff; font-family: 'Barlow', sans-serif; min-height: 100vh; }
 
-  body {
-    background: var(--bg);
-    color: #fff;
-    font-family: 'Barlow', sans-serif;
-    min-height: 100vh;
-  }
-
-  /* HEADER */
-  header {
-    text-align: center;
-    padding: 52px 24px 40px;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-  }
-
-  .brand {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 6px;
-    color: var(--orange);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(56px, 12vw, 92px);
-    letter-spacing: 8px;
-    line-height: 0.85;
-    color: #fff;
-  }
-
+  header { text-align: center; padding: 52px 24px 40px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .brand { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 6px; color: var(--orange); text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px,12vw,92px); letter-spacing: 8px; line-height: 0.85; color: #fff; }
   h1 em { color: var(--orange); font-style: normal; }
-
-  .tagline {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-top: 14px;
-  }
-
-  .steps {
-    display: flex;
-    justify-content: center;
-    max-width: 500px;
-    margin: 28px auto 0;
-  }
-
+  .tagline { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 4px; color: var(--muted); text-transform: uppercase; margin-top: 14px; }
+  .steps { display: flex; justify-content: center; max-width: 500px; margin: 28px auto 0; }
   .step { flex: 1; text-align: center; position: relative; }
-  .step::after {
-    content: '→';
-    position: absolute;
-    right: -6px; top: 8px;
-    color: var(--orange);
-    font-size: 11px;
-    opacity: 0.3;
-  }
+  .step::after { content: '→'; position: absolute; right: -6px; top: 8px; color: var(--orange); font-size: 11px; opacity: 0.3; }
   .step:last-child::after { display: none; }
+  .step-num { width: 24px; height: 24px; border: 1px solid var(--orange-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 4px; font-family: 'Bebas Neue', sans-serif; font-size: 12px; color: var(--orange); }
+  .step-lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 7px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
 
-  .step-num {
-    width: 24px; height: 24px;
-    border: 1px solid var(--orange-border);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 4px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 12px;
-    color: var(--orange);
-  }
+  main { max-width: 1080px; margin: 0 auto; padding: 44px 24px 72px; display: grid; grid-template-columns: 380px 1fr; gap: 32px; align-items: start; }
+  @media (max-width: 780px) { main { grid-template-columns: 1fr; } }
 
-  .step-lbl {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 7px;
-    letter-spacing: 2px;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  /* MAIN */
-  main {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 44px 24px 72px;
-    display: grid;
-    grid-template-columns: 380px 1fr;
-    gap: 32px;
-    align-items: start;
-  }
-
-  @media (max-width: 780px) {
-    main { grid-template-columns: 1fr; }
-  }
-
-  /* PANEL */
-  .panel {
-    background: var(--surface);
-    border: 1px solid rgba(255,255,255,0.05);
-    border-radius: 14px;
-    padding: 26px;
-  }
-
-  .panel-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    color: var(--orange);
-    text-transform: uppercase;
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .panel { background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 14px; padding: 26px; }
+  .panel-title { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: 4px; color: var(--orange); text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
   .panel-title::after { content: ''; flex: 1; height: 1px; background: var(--orange-border); }
 
-  /* UPLOAD ZONES */
-  .upload-zone {
-    border: 1px dashed rgba(255,255,255,0.08);
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-    margin-bottom: 8px;
-    overflow: hidden;
-  }
+  .upload-zone { border: 1px dashed rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; transition: all 0.2s; position: relative; margin-bottom: 8px; overflow: hidden; }
   .upload-zone:hover, .upload-zone.drag { border-color: var(--orange); background: var(--orange-dim); }
   .upload-zone.filled { border-color: rgba(252,76,2,0.4); border-style: solid; }
   .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; z-index: 2; }
-
   .upload-inner { display: flex; align-items: center; gap: 12px; padding: 13px 15px; }
   .u-icon { font-size: 18px; flex-shrink: 0; }
   .u-text { flex: 1; }
@@ -162,273 +54,48 @@
   .u-thumb { width: 100%; max-height: 80px; object-fit: cover; display: none; border-top: 1px solid rgba(255,255,255,0.04); }
   .upload-zone.filled .u-thumb { display: block; }
 
-  /* PROMPT */
   .prompt-section { margin: 14px 0 10px; }
-
-  .prompt-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 8px;
-    letter-spacing: 3px;
-    color: var(--orange);
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 6px;
-  }
-
-  .prompt-hint {
-    font-size: 10px;
-    color: var(--muted);
-    margin-bottom: 8px;
-    line-height: 1.5;
-    font-style: italic;
-  }
-
-  .prompt-input {
-    width: 100%;
-    background: var(--surface2);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 8px;
-    padding: 11px 13px;
-    color: #fff;
-    font-family: 'Barlow', sans-serif;
-    font-size: 13px;
-    outline: none;
-    transition: border-color 0.2s;
-    resize: none;
-    height: 72px;
-    line-height: 1.5;
-  }
+  .prompt-label { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .prompt-hint { font-size: 10px; color: var(--muted); margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+  .prompt-input { width: 100%; background: var(--surface2); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 11px 13px; color: #fff; font-family: 'Barlow', sans-serif; font-size: 13px; outline: none; transition: border-color 0.2s; resize: none; height: 80px; line-height: 1.5; }
   .prompt-input:focus { border-color: var(--orange); }
   .prompt-input::placeholder { color: rgba(255,255,255,0.18); font-style: italic; }
-
-  .prompt-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 7px;
-  }
-
-  .chip {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 8px;
-    letter-spacing: 1px;
-    color: rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 20px;
-    padding: 4px 9px;
-    cursor: pointer;
-    transition: all 0.15s;
-    text-transform: uppercase;
-  }
+  .prompt-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .chip { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; letter-spacing: 1px; color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 4px 9px; cursor: pointer; transition: all 0.15s; text-transform: uppercase; }
   .chip:hover { color: var(--orange); border-color: var(--orange-border); background: var(--orange-dim); }
 
-  /* STATS BOX */
-  .stats-box {
-    background: var(--surface2);
-    border: 1px solid rgba(255,255,255,0.04);
-    border-radius: 10px;
-    padding: 13px 15px;
-    margin-bottom: 8px;
-    display: none;
-  }
+  .stats-box { background: var(--surface2); border: 1px solid rgba(255,255,255,0.04); border-radius: 10px; padding: 13px 15px; margin-bottom: 8px; display: none; }
   .stats-box.show { display: block; }
-
-  .stats-box-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 7px;
-    letter-spacing: 3px;
-    color: var(--orange);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
+  .stats-box-title { font-family: 'Barlow Condensed', sans-serif; font-size: 7px; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; margin-bottom: 10px; }
   .stats-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-
   .sf label { font-family: 'Barlow Condensed', sans-serif; font-size: 7px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 3px; }
   .sf input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 7px 9px; color: #fff; font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 1px; outline: none; transition: border-color 0.2s; }
   .sf input:focus { border-color: var(--orange); }
+  .sf-note { font-family: 'Barlow Condensed', sans-serif; font-size: 7px; color: var(--muted); margin-top: 2px; font-style: italic; }
 
-  /* GEN BUTTON */
-  .gen-btn {
-    width: 100%;
-    padding: 16px;
-    background: var(--orange);
-    border: none;
-    border-radius: 10px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 19px;
-    letter-spacing: 5px;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin-top: 6px;
-    position: relative;
-    overflow: hidden;
-  }
+  .gen-btn { width: 100%; padding: 16px; background: var(--orange); border: none; border-radius: 10px; font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 5px; color: #fff; cursor: pointer; transition: all 0.2s; margin-top: 6px; position: relative; overflow: hidden; }
   .gen-btn:hover:not(:disabled) { background: #e04400; box-shadow: 0 8px 32px rgba(252,76,2,0.4); transform: translateY(-1px); }
   .gen-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
   .gen-btn.loading::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); animation: shimmer 1s infinite; }
   @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-
   .status { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; text-align: center; margin-top: 9px; min-height: 14px; }
 
-  /* PREVIEW */
   .preview-wrap { position: sticky; top: 24px; }
-
   .preview-label { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: 4px; color: var(--orange); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
   .preview-label::after { content: ''; flex: 1; height: 1px; background: var(--orange-border); }
 
-  /* THE STORY CONTAINER — fixed 9:16 ratio */
-  .preview-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 9/16;
-    background: #111;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.05);
-  }
-
+  /* Preview box — fixed 9:16 */
+  .preview-box { position: relative; width: 100%; aspect-ratio: 9/16; background: #000; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
   .preview-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
   .preview-empty-icon { font-size: 38px; opacity: 0.2; }
   .preview-empty-txt { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; text-align: center; padding: 0 28px; opacity: 0.4; }
 
-  /* STORY — the actual 9:16 design */
-  #story {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: none;
-    overflow: hidden;
-  }
+  /* Canvas preview */
+  #preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
 
-  #s-bg {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-    transition: filter 0.5s ease;
-  }
-
-  #s-grad {
-    position: absolute; inset: 0;
-    transition: background 0.5s ease;
-  }
-
-  #s-vignette {
-    position: absolute; inset: 0;
-    pointer-events: none;
-  }
-
-  #s-route {
-    position: absolute;
-    top: 48%; left: 50%;
-    transform-origin: center center;
-    width: 78%; height: 78%;
-    object-fit: contain;
-    mix-blend-mode: screen;
-    transition: all 0.4s ease;
-  }
-
-  /* TOP */
-  .s-top {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    padding: 5% 7%;
-    text-align: center;
-  }
-
-  .s-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(6px, 1.6vw, 9px);
-    font-weight: 700;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    margin-bottom: 2.5%;
-    display: flex; align-items: center; justify-content: center; gap: 7px;
-    transition: color 0.4s;
-  }
-
-  .s-dot { width: 3px; height: 3px; border-radius: 50%; display: inline-block; transition: background 0.4s; }
-
-  #s-title {
-    font-family: 'Bebas Neue', sans-serif;
-    line-height: 0.88;
-    transition: all 0.4s ease;
-    text-shadow: 0 0 40px rgba(252,76,2,0.2), 0 4px 20px rgba(0,0,0,0.9);
-  }
-
-  #s-subtitle {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(5px, 1.4vw, 8px);
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    margin-top: 5px;
-    opacity: 0.35;
-    transition: color 0.4s;
-  }
-
-  /* DIVIDER */
-  .s-divider { position: absolute; left: 6%; right: 6%; bottom: 33%; display: flex; align-items: center; gap: 8px; }
-  .s-div-line { flex: 1; height: 1px; transition: background 0.4s; }
-  .s-div-line.r { transform: scaleX(-1); }
-
-  /* STATS */
-  .s-stats { position: absolute; bottom: 0; left: 0; right: 0; padding: 0 6% 4.5%; }
-
-  .s-main { text-align: center; margin-bottom: 2%; }
-
-  #s-dist {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(32px, 9.5vw, 68px);
-    line-height: 1;
-    letter-spacing: 0.02em;
-    transition: color 0.4s;
-  }
-
-  #s-dist-lbl {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(6px, 1.7vw, 10px);
-    font-weight: 700;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    transition: color 0.4s;
-  }
-
-  .s-row { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr; margin-bottom: 2%; }
-  .s-vdiv { margin: 4px 0; transition: background 0.4s; }
-  .s-item { text-align: center; padding: 2% 1.5%; }
-
-  .s-val {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(12px, 3.5vw, 24px);
-    line-height: 1;
-    transition: color 0.4s;
-  }
-
-  .s-unit {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(4px, 1.2vw, 7px);
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    margin-top: 1px;
-    transition: color 0.4s;
-  }
-
-  .s-lbl { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(4px, 1vw, 6px); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 1px; opacity: 0.28; }
-
-  .s-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 2%; border-top: 1px solid rgba(255,255,255,0.05); }
-  .s-footer-l, .s-footer-txt { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(4px, 1.1vw, 7px); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.22; }
-  .s-footer-r { display: flex; align-items: center; gap: 3px; }
-  #s-fdot { width: 3px; height: 3px; border-radius: 50%; opacity: 0.45; transition: background 0.4s; }
-
-  /* DOWNLOAD */
   .dl-btn { width: 100%; margin-top: 10px; padding: 12px; background: transparent; border: 1px solid var(--orange-border); border-radius: 10px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--orange); cursor: pointer; transition: all 0.2s; text-transform: uppercase; display: none; }
   .dl-btn:hover { background: var(--orange-dim); border-color: var(--orange); }
 
-  /* FOOTER */
   footer { text-align: center; padding: 24px; border-top: 1px solid rgba(255,255,255,0.03); }
   footer p { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; letter-spacing: 4px; color: rgba(255,255,255,0.12); text-transform: uppercase; }
   footer strong { color: var(--orange); }
@@ -468,7 +135,7 @@
         <input type="file" accept="image/*" onchange="pick(event,'map')">
         <div class="upload-inner">
           <span class="u-icon">🗺️</span>
-          <div class="u-text"><span class="u-name">Strava Map</span><span class="u-hint">Screenshot of your route map</span></div>
+          <div class="u-text"><span class="u-name">Strava Map</span><span class="u-hint">App or website screenshot — both work</span></div>
           <span class="u-check">✓</span>
         </div>
         <img class="u-thumb" id="th-map">
@@ -486,25 +153,40 @@
 
       <div class="prompt-section">
         <span class="prompt-label">✦ Tell your story</span>
-        <p class="prompt-hint">Describe the vibe of your ride in your own language. The AI will craft the perfect story.</p>
-        <textarea class="prompt-input" id="style-prompt" placeholder="e.g. Sunday morning with the boys, golden hour, pure freedom..."></textarea>
+        <p class="prompt-hint">Type in any language. The AI reads your vibe and creates the perfect story — filters, layout, colors, text.</p>
+        <textarea class="prompt-input" id="style-prompt" placeholder="e.g. Sunday morning with the boys, golden hour, pure freedom and sweat...&#10;Nachtrit, alleen, hardcore, regen en doorzettingsvermogen...&#10;Retro cycling vibes, film grain, old school heroic..."></textarea>
         <div class="prompt-chips">
-          <span class="chip" onclick="setPrompt('Sunday with the boys, sunset, epic freedom, legendary ride')">🌅 Sunday Epic</span>
-          <span class="chip" onclick="setPrompt('Nachtrit, alleen op de weg, donker en mysterieus, hardcore')">🌙 Nachtrit</span>
-          <span class="chip" onclick="setPrompt('Brutal training, rain, solo grind, no mercy, dark and raw')">⚡ Brutal</span>
-          <span class="chip" onclick="setPrompt('Sortie du dimanche, coucher de soleil, liberté totale')">🇫🇷 Dimanche</span>
-          <span class="chip" onclick="setPrompt('Minimal and clean, white light, pure speed, modern athlete')">◻ Minimal</span>
-          <span class="chip" onclick="setPrompt('Retro cycling vibes, vintage poster feel, old school heroic')">🎞️ Retro</span>
+          <span class="chip" onclick="setPrompt('Sunday with the boys, golden sunset, epic freedom, legendary ride. Make it feel warm and cinematic.')">🌅 Sunday Epic</span>
+          <span class="chip" onclick="setPrompt('Nachtrit alleen op de weg, donker en mysterieus, hardcore doorzettingsvermogen. Zwart en blauw kleurpalet.')">🌙 Nachtrit</span>
+          <span class="chip" onclick="setPrompt('Brutal solo training in the rain, dark moody, no mercy, pure grit. Black and white with red accents.')">⚡ Brutal</span>
+          <span class="chip" onclick="setPrompt('Sortie du dimanche avec les gars, coucher de soleil magnifique, liberté totale sur le vélo.')">🇫🇷 Dimanche</span>
+          <span class="chip" onclick="setPrompt('Minimalist aesthetic, clean white and black, pure speed, modern athlete. Minimal layout.')">◻ Minimal</span>
+          <span class="chip" onclick="setPrompt('Retro cycling vibes, vintage film grain texture, old school heroic adventure. Sepia and warm tones.')">🎞️ Retro</span>
+          <span class="chip" onclick="setPrompt('Neon cyberpunk night ride, electric cyan and purple, futuristic speed. Dark background, neon route line.')">💜 Neon</span>
+          <span class="chip" onclick="setPrompt('Golden morning light, mist on the road, peaceful and epic at the same time. Soft warm tones.')">🌄 Morning</span>
         </div>
       </div>
 
       <div class="stats-box" id="stats-box">
-        <div class="stats-box-title">✓ Detected stats — edit if needed</div>
+        <div class="stats-box-title">✓ Stats — clear any field to hide it on the story</div>
         <div class="stats-fields">
-          <div class="sf"><label>Distance (km)</label><input type="text" id="f-dist" placeholder="91.55" oninput="liveUpdate()"></div>
-          <div class="sf"><label>Time</label><input type="text" id="f-time" placeholder="3:02:37" oninput="liveUpdate()"></div>
-          <div class="sf"><label>Avg Speed</label><input type="text" id="f-avg" placeholder="30.1" oninput="liveUpdate()"></div>
-          <div class="sf"><label>Max Speed</label><input type="text" id="f-max" placeholder="51.6" oninput="liveUpdate()"></div>
+          <div class="sf">
+            <label>Distance (km)</label>
+            <input type="text" id="f-dist" placeholder="82.56" oninput="renderPreview()">
+          </div>
+          <div class="sf">
+            <label>Time</label>
+            <input type="text" id="f-time" placeholder="2:47:11" oninput="renderPreview()">
+          </div>
+          <div class="sf">
+            <label>Avg Speed</label>
+            <input type="text" id="f-avg" placeholder="29.6" oninput="renderPreview()">
+          </div>
+          <div class="sf">
+            <label>Max Speed</label>
+            <input type="text" id="f-max" placeholder="empty = hidden" oninput="renderPreview()">
+            <div class="sf-note">Leave empty to hide on story</div>
+          </div>
         </div>
       </div>
 
@@ -513,72 +195,15 @@
     </div>
   </div>
 
-  <!-- PREVIEW -->
   <div class="preview-wrap">
     <div class="preview-label">Live preview</div>
-    <div class="preview-box">
+    <div class="preview-box" id="preview-box">
       <div class="preview-empty" id="empty-state">
         <div class="preview-empty-icon">🚴</div>
         <div class="preview-empty-txt">Upload your photos<br>to get started</div>
       </div>
-
-      <div id="story">
-        <img id="s-bg" src="" alt="">
-        <div id="s-grad"></div>
-        <div id="s-vignette"></div>
-        <img id="s-route" src="" alt="" style="display:none">
-
-        <div class="s-top">
-          <div class="s-eyebrow" id="s-eyebrow">
-            <span class="s-dot" id="s-dot1"></span>
-            <span id="s-date"></span>
-            <span class="s-dot" id="s-dot2"></span>
-          </div>
-          <div id="s-title" style="font-size:clamp(28px,8vw,54px);letter-spacing:8px;color:#fff;">RIDE<br>RECAP</div>
-          <div id="s-subtitle" style="color:rgba(255,255,255,0.35);">Your epic ride</div>
-        </div>
-
-        <div class="s-divider">
-          <div class="s-div-line" id="s-divl" style="background:linear-gradient(to right, transparent, rgba(252,76,2,0.4))"></div>
-          <span style="font-size:10px;opacity:0.5">🚴</span>
-          <div class="s-div-line r" id="s-divr" style="background:linear-gradient(to right, transparent, rgba(252,76,2,0.4))"></div>
-        </div>
-
-        <div class="s-stats">
-          <div class="s-main">
-            <div id="s-dist" style="color:#fff;">—</div>
-            <div id="s-dist-lbl" style="color:#FC4C02;">Kilometer</div>
-          </div>
-          <div class="s-row">
-            <div class="s-item">
-              <div class="s-val" id="s-time" style="color:#fff;font-size:clamp(10px,3vw,20px)">—</div>
-              <div class="s-unit" id="s-time-unit" style="color:#FC4C02">HH:MM</div>
-              <div class="s-lbl">Time</div>
-            </div>
-            <div class="s-vdiv" id="s-vd1" style="background:rgba(252,76,2,0.2)"></div>
-            <div class="s-item">
-              <div class="s-val" id="s-avg" style="color:#fff">—</div>
-              <div class="s-unit" id="s-avg-unit" style="color:#FC4C02">km/h</div>
-              <div class="s-lbl">Avg Speed</div>
-            </div>
-            <div class="s-vdiv" id="s-vd2" style="background:rgba(252,76,2,0.2)"></div>
-            <div class="s-item">
-              <div class="s-val" id="s-max" style="color:#fff">—</div>
-              <div class="s-unit" id="s-max-unit" style="color:#FC4C02">km/h</div>
-              <div class="s-lbl">Max Speed</div>
-            </div>
-          </div>
-          <div class="s-footer">
-            <div class="s-footer-l" id="s-footer-tag">via Strava</div>
-            <div class="s-footer-r">
-              <div id="s-fdot" style="background:#FC4C02"></div>
-              <div class="s-footer-txt">SDK Digital Works</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <canvas id="preview-canvas"></canvas>
     </div>
-
     <button class="dl-btn" id="dl-btn" onclick="downloadStory()">⬇ Download as PNG (1080×1920)</button>
   </div>
 </main>
@@ -588,332 +213,692 @@
 </footer>
 
 <script>
-  const uploads = { photo: null, map: null, stats: null };
-  const currentStats = { distance: '', time: '', avg: '', max: '' };
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+const uploads = { photo: null, map: null, stats: null };
+let routeCanvas = null; // processed route as canvas
+let photoImg = null;
+let currentConfig = getDefaultConfig();
+let fontsLoaded = false;
 
-  // Default style
-  const defaultStyle = {
-    primary: '#FC4C02',
-    accent: '#ffffff',
+function getDefaultConfig() {
+  return {
+    layout: 'cinematic',
+    rideTitle: 'RIDE\nRECAP',
+    rideSubtitle: 'Your epic ride',
+    eyebrow: getTodayDate(),
+    footerTag: 'via Strava',
+    distanceLabel: 'Kilometer',
+    timeLabel: 'Time',
+    avgLabel: 'Avg',
+    maxLabel: 'Max',
+    primaryColor: '#FC4C02',
+    textColor: '#ffffff',
     photoFilter: 'brightness(0.85) contrast(1.1) saturate(1.2)',
-    gradient: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.0) 38%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.94) 80%, rgba(0,0,0,0.98) 100%)',
-    routeOpacity: 0.55,
-    routeScale: 1.1,
+    grainIntensity: 0.04,
+    overlayGradient: null,
+    routeColor: '#FC4C02',
+    routeOpacity: 0.6,
     routeRotation: -4,
-    routeGlow: 'drop-shadow(0 0 5px #FC4C02) drop-shadow(0 0 14px rgba(252,76,2,0.55)) brightness(1.1)',
-    vignette: 'inset 0 0 80px rgba(0,0,0,0.5)',
+    routeScale: 1.1,
+    vignetteIntensity: 0.55,
+    titleSize: 72,
+    titleTracking: 8,
+    titleAlign: 'center',
   };
+}
 
-  function drag(e, el) { e.preventDefault(); el.classList.add('drag'); }
-  function undrag(el) { el.classList.remove('drag'); }
-  function drop(e, type) {
-    e.preventDefault();
-    document.getElementById('z-' + type).classList.remove('drag');
-    if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0], type);
-  }
-  function pick(e, type) { if (e.target.files[0]) processFile(e.target.files[0], type); }
+function getTodayDate() {
+  const now = new Date();
+  return `${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;
+}
 
-  function processFile(file, type) {
-    const reader = new FileReader();
-    reader.onload = e => {
-      uploads[type] = e.target.result;
-      const zone = document.getElementById('z-' + type);
-      const thumb = document.getElementById('th-' + type);
-      zone.classList.add('filled');
-      thumb.src = e.target.result;
-      if (type === 'photo') { document.getElementById('s-bg').src = e.target.result; showStory(); }
-      if (type === 'map') processMap(e.target.result);
-      if (type === 'stats') readStats(e.target.result);
-      checkReady();
-    };
-    reader.readAsDataURL(file);
-  }
+// ═══════════════════════════════════════
+// FONT LOADING
+// ═══════════════════════════════════════
+async function waitForFonts() {
+  if (fontsLoaded) return;
+  await document.fonts.load('72px Bebas Neue');
+  await document.fonts.load('700 16px Barlow Condensed');
+  fontsLoaded = true;
+}
 
-  function showStory() {
+// ═══════════════════════════════════════
+// DRAG & DROP / FILE HANDLING
+// ═══════════════════════════════════════
+function drag(e, el) { e.preventDefault(); el.classList.add('drag'); }
+function undrag(el) { el.classList.remove('drag'); }
+function drop(e, type) {
+  e.preventDefault();
+  document.getElementById('z-' + type).classList.remove('drag');
+  if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0], type);
+}
+function pick(e, type) { if (e.target.files[0]) processFile(e.target.files[0], type); }
+function setPrompt(t) { document.getElementById('style-prompt').value = t; }
+
+function processFile(file, type) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    uploads[type] = e.target.result;
+    document.getElementById('z-' + type).classList.add('filled');
+    document.getElementById('th-' + type).src = e.target.result;
+
+    if (type === 'photo') loadPhoto(e.target.result);
+    if (type === 'map') processMap(e.target.result);
+    if (type === 'stats') readStats(e.target.result);
+    checkReady();
+  };
+  reader.readAsDataURL(file);
+}
+
+function checkReady() {
+  document.getElementById('gen-btn').disabled = !(uploads.photo && uploads.map);
+}
+
+// ═══════════════════════════════════════
+// PHOTO LOADING
+// ═══════════════════════════════════════
+function loadPhoto(src) {
+  const img = new Image();
+  img.onload = () => {
+    photoImg = img;
     document.getElementById('empty-state').style.display = 'none';
-    document.getElementById('story').style.display = 'block';
-    document.getElementById('s-bg').style.filter = defaultStyle.photoFilter;
-    document.getElementById('s-grad').style.background = defaultStyle.gradient;
-    document.getElementById('s-vignette').style.boxShadow = defaultStyle.vignette;
-    const now = new Date();
-    document.getElementById('s-date').textContent =
-      `${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;
-  }
+    document.getElementById('preview-canvas').style.display = 'block';
+    renderPreview();
+  };
+  img.src = src;
+}
 
-  function checkReady() {
-    document.getElementById('gen-btn').disabled = !(uploads.photo && uploads.map);
-  }
+// ═══════════════════════════════════════
+// MAP PROCESSING — extract route line
+// ═══════════════════════════════════════
+function processMap(src) {
+  setStatus('Processing route map...');
+  const img = new Image();
+  img.onload = () => {
+    const w = img.width, h = img.height;
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const id = ctx.getImageData(0, 0, w, h);
+    const d = id.data;
 
-  function setPrompt(text) { document.getElementById('style-prompt').value = text; }
+    // Step 1: detect ALL orange pixels — broad range for app + website
+    const mask = new Uint8Array(w * h);
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i+1], b = d[i+2], a = d[i+3];
+      if (a < 50) continue;
+      const isOrange =
+        (r > 150 && g > 20 && g < 220 && b < 140 && r > g + 10 && r > b + 40) ||
+        (r > 200 && g > 80 && g < 200 && b < 100); // app dark map variant
+      mask[i/4] = isOrange ? 1 : 0;
+    }
 
-  // Extract orange GPS line — improved with larger dilation
-  function processMap(src) {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = img.width; c.height = img.height;
-      const ctx = c.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      const id = ctx.getImageData(0, 0, c.width, c.height);
-      const d = id.data;
-      const w = c.width, h = c.height;
-
-      // Detect orange pixels — broader range
-      const mask = new Uint8Array(w * h);
-      for (let i = 0; i < d.length; i += 4) {
-        const r = d[i], g = d[i+1], b = d[i+2];
-        const isOrange = r > 140 && g > 25 && g < 200 && b < 120 && r > g + 15 && r > b + 55;
-        mask[i/4] = isOrange ? 1 : 0;
-      }
-
-      // Dilate with radius 6 to fill all gaps
-      const dilated = new Uint8Array(w * h);
-      const radius = 6;
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          let found = false;
-          outer: for (let dy = -radius; dy <= radius; dy++) {
-            for (let dx = -radius; dx <= radius; dx++) {
-              if (dx*dx + dy*dy > radius*radius) continue;
-              const nx = x+dx, ny = y+dy;
-              if (nx >= 0 && nx < w && ny >= 0 && ny < h && mask[ny*w+nx]) { found = true; break outer; }
+    // Step 2: morphological closing — first dilate then erode to fill gaps
+    // Large dilation radius to bridge PR icon gaps
+    const radius = 12;
+    const r2 = radius * radius;
+    const dilated = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        outer: for (let dy = -radius; dy <= radius; dy++) {
+          for (let dx = -radius; dx <= radius; dx++) {
+            if (dx*dx + dy*dy > r2) continue;
+            const nx = x+dx, ny = y+dy;
+            if (nx>=0 && nx<w && ny>=0 && ny<h && mask[ny*w+nx]) {
+              dilated[y*w+x] = 1; break outer;
             }
           }
-          dilated[y*w+x] = found ? 1 : 0;
         }
       }
+    }
 
-      // Build transparent PNG with only orange line
-      const out = new Uint8ClampedArray(w * h * 4);
-      for (let i = 0; i < w * h; i++) {
-        if (dilated[i]) {
-          out[i*4] = 252; out[i*4+1] = 76; out[i*4+2] = 2; out[i*4+3] = 215;
+    // Step 3: thin back with erosion radius 6 to get clean line
+    const erodeR = 6;
+    const erodeR2 = erodeR * erodeR;
+    const eroded = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (!dilated[y*w+x]) continue;
+        let allSet = true;
+        outer2: for (let dy = -erodeR; dy <= erodeR; dy++) {
+          for (let dx = -erodeR; dx <= erodeR; dx++) {
+            if (dx*dx + dy*dy > erodeR2) continue;
+            const nx = x+dx, ny = y+dy;
+            if (nx<0 || nx>=w || ny<0 || ny>=h || !dilated[ny*w+nx]) { allSet=false; break outer2; }
+          }
         }
+        eroded[y*w+x] = allSet ? 1 : 0;
       }
+    }
 
-      ctx.putImageData(new ImageData(out, w, h), 0, 0);
-      const routeImg = document.getElementById('s-route');
-      routeImg.src = c.toDataURL('image/png');
-      routeImg.style.display = 'block';
-      applyRouteStyle(defaultStyle);
-    };
-    img.src = src;
+    // Step 4: build clean route canvas — orange, transparent bg
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let i = 0; i < w*h; i++) {
+      if (eroded[i]) { out[i*4]=252; out[i*4+1]=76; out[i*4+2]=2; out[i*4+3]=220; }
+    }
+    ctx.putImageData(new ImageData(out, w, h), 0, 0);
+
+    routeCanvas = c;
+    setStatus('');
+    renderPreview();
+  };
+  img.src = src;
+}
+
+// ═══════════════════════════════════════
+// STATS READING
+// ═══════════════════════════════════════
+async function readStats(src) {
+  setStatus('Reading stats via AI...');
+  try {
+    const base64 = src.split(',')[1];
+    const mediaType = src.split(';')[0].split(':')[1];
+    const res = await fetch('/.netlify/functions/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'extract_stats', imageBase64: base64, mediaType })
+    });
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    const s = data.stats || {};
+    if (s.distance) document.getElementById('f-dist').value = s.distance;
+    if (s.time) document.getElementById('f-time').value = s.time;
+    if (s.avg_speed) document.getElementById('f-avg').value = s.avg_speed;
+    if (s.max_speed && s.max_speed !== '') document.getElementById('f-max').value = s.max_speed;
+    document.getElementById('stats-box').classList.add('show');
+    renderPreview();
+    setStatus('✓ Stats detected — clear any field to hide it');
+  } catch {
+    document.getElementById('stats-box').classList.add('show');
+    setStatus('Fill in stats manually');
+  }
+}
+
+// ═══════════════════════════════════════
+// CANVAS RENDERING — pure canvas, no html2canvas needed
+// ═══════════════════════════════════════
+async function renderPreview() {
+  const canvas = document.getElementById('preview-canvas');
+  const box = document.getElementById('preview-box');
+  const W = box.offsetWidth;
+  const H = box.offsetHeight;
+  canvas.width = W;
+  canvas.height = H;
+
+  const ctx = canvas.getContext('2d');
+  await waitForFonts();
+  await drawStory(ctx, W, H, currentConfig, 1);
+}
+
+async function drawStory(ctx, W, H, cfg, scale) {
+  const primary = cfg.primaryColor || '#FC4C02';
+  const textColor = cfg.textColor || '#ffffff';
+  const layout = cfg.layout || 'cinematic';
+
+  // ── 1. Background photo with filter ──
+  if (photoImg) {
+    // Apply CSS filter via offscreen canvas
+    const offscreen = document.createElement('canvas');
+    offscreen.width = W; offscreen.height = H;
+    const offCtx = offscreen.getContext('2d');
+
+    // Draw photo covering full canvas
+    const imgRatio = photoImg.width / photoImg.height;
+    const canvasRatio = W / H;
+    let sw, sh, sx, sy;
+    if (imgRatio > canvasRatio) {
+      sh = photoImg.height; sw = sh * canvasRatio;
+      sx = (photoImg.width - sw) / 2; sy = 0;
+    } else {
+      sw = photoImg.width; sh = sw / canvasRatio;
+      sx = 0; sy = (photoImg.height - sh) * 0.25;
+    }
+    offCtx.drawImage(photoImg, sx, sy, sw, sh, 0, 0, W, H);
+
+    // Apply filter using CSS filter on offscreen canvas
+    const filterCanvas = document.createElement('canvas');
+    filterCanvas.width = W; filterCanvas.height = H;
+    const fCtx = filterCanvas.getContext('2d');
+    fCtx.filter = cfg.photoFilter || 'brightness(0.85) contrast(1.1)';
+    fCtx.drawImage(offscreen, 0, 0);
+    ctx.drawImage(filterCanvas, 0, 0);
+  } else {
+    ctx.fillStyle = '#111';
+    ctx.fillRect(0, 0, W, H);
   }
 
-  function applyRouteStyle(style) {
-    const route = document.getElementById('s-route');
-    const opacity = style.routeOpacity || 0.55;
-    const scale = style.routeScale || 1.1;
-    const rotation = style.routeRotation || -4;
-    route.style.opacity = opacity;
-    route.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(${scale})`;
-    route.style.filter = style.routeGlow || defaultStyle.routeGlow;
+  // ── 2. Gradient overlay ──
+  const grad = parseGradient(ctx, W, H, cfg.overlayGradient, primary);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // ── 3. Vignette ──
+  const vig = ctx.createRadialGradient(W/2, H/2, H*0.3, W/2, H/2, H*0.85);
+  const vi = cfg.vignetteIntensity || 0.55;
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, `rgba(0,0,0,${vi})`);
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+
+  // ── 4. Route line ──
+  if (routeCanvas) {
+    const routeColor = cfg.routeColor || primary;
+    const routeOpacity = cfg.routeOpacity || 0.6;
+    const rotation = (cfg.routeRotation || -4) * Math.PI / 180;
+    const routeScale = cfg.routeScale || 1.1;
+
+    // Recolor route to match primary/routeColor
+    const recolored = recolorCanvas(routeCanvas, routeColor);
+
+    // Position route in center
+    const rw = W * 0.8 * routeScale;
+    const rh = H * 0.5 * routeScale;
+    const rx = W / 2;
+    const ry = H * 0.46;
+
+    ctx.save();
+    ctx.globalAlpha = routeOpacity;
+    ctx.globalCompositeOperation = 'screen';
+    ctx.translate(rx, ry);
+    ctx.rotate(rotation);
+    ctx.drawImage(recolored, -rw/2, -rh/2, rw, rh);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
-  // Read stats via Claude API
-  async function readStats(src) {
-    setStatus('Reading stats via AI...');
+  // ── 5. Film grain ──
+  const grain = cfg.grainIntensity || 0.04;
+  if (grain > 0.01) {
+    applyGrain(ctx, W, H, grain);
+  }
+
+  // ── 6. Text content based on layout ──
+  await drawLayout(ctx, W, H, cfg, primary, textColor, layout);
+}
+
+function parseGradient(ctx, W, H, gradStr, primary) {
+  // Default gradient if none provided
+  if (!gradStr) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(0,0,0,0.65)');
+    g.addColorStop(0.35, 'rgba(0,0,0,0)');
+    g.addColorStop(0.55, 'rgba(0,0,0,0)');
+    g.addColorStop(0.72, 'rgba(0,0,0,0.75)');
+    g.addColorStop(0.9, 'rgba(0,0,0,0.97)');
+    g.addColorStop(1, 'rgba(0,0,0,1)');
+    return g;
+  }
+
+  // Parse linear-gradient string into canvas gradient
+  try {
+    const stops = gradStr.match(/rgba?\([^)]+\)\s*[\d.]+%?/g) || [];
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    stops.forEach(stop => {
+      const rgba = stop.match(/rgba?\([^)]+\)/)[0];
+      const pos = parseFloat(stop.match(/([\d.]+)%?$/)[1]) / 100;
+      g.addColorStop(Math.min(1, Math.max(0, pos)), rgba);
+    });
+    return g;
+  } catch {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(0,0,0,0.6)');
+    g.addColorStop(0.4, 'rgba(0,0,0,0)');
+    g.addColorStop(0.65, 'rgba(0,0,0,0.8)');
+    g.addColorStop(1, 'rgba(0,0,0,0.98)');
+    return g;
+  }
+}
+
+function recolorCanvas(src, hexColor) {
+  const r = parseInt(hexColor.slice(1,3),16);
+  const g = parseInt(hexColor.slice(3,5),16);
+  const b = parseInt(hexColor.slice(5,7),16);
+  const c = document.createElement('canvas');
+  c.width = src.width; c.height = src.height;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(src, 0, 0);
+  const id = ctx.getImageData(0, 0, c.width, c.height);
+  const d = id.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i+3] > 30) { d[i]=r; d[i+1]=g; d[i+2]=b; }
+  }
+  ctx.putImageData(id, 0, 0);
+  return c;
+}
+
+function applyGrain(ctx, W, H, intensity) {
+  const imageData = ctx.getImageData(0, 0, W, H);
+  const data = imageData.data;
+  for (let i = 0; i < data.length; i += 4) {
+    const noise = (Math.random() - 0.5) * intensity * 255;
+    data[i] = Math.min(255, Math.max(0, data[i] + noise));
+    data[i+1] = Math.min(255, Math.max(0, data[i+1] + noise));
+    data[i+2] = Math.min(255, Math.max(0, data[i+2] + noise));
+  }
+  ctx.putImageData(imageData, 0, 0);
+}
+
+async function drawLayout(ctx, W, H, cfg, primary, textColor, layout) {
+  const dist = document.getElementById('f-dist')?.value || '';
+  const time = document.getElementById('f-time')?.value || '';
+  const avg = document.getElementById('f-avg')?.value || '';
+  const max = document.getElementById('f-max')?.value || '';
+
+  const titleSize = cfg.titleSize || 72;
+  const tracking = cfg.titleTracking || 8;
+  const title = (cfg.rideTitle || 'RIDE\nRECAP').replace('\\n', '\n');
+  const subtitle = cfg.rideSubtitle || '';
+  const eyebrow = cfg.eyebrow || getTodayDate();
+  const footerTag = cfg.footerTag || 'via Strava';
+
+  ctx.textBaseline = 'top';
+
+  // Helper functions
+  const drawEyebrow = (x, y, align) => {
+    ctx.font = `700 ${Math.round(W * 0.028)}px "Barlow Condensed"`;
+    ctx.fillStyle = primary;
+    ctx.textAlign = align;
+    ctx.letterSpacing = '4px';
+    ctx.fillText('● ' + eyebrow + ' ●', x, y);
+    ctx.letterSpacing = '0px';
+  };
+
+  const drawTitle = (x, y, align) => {
+    ctx.font = `${Math.round(titleSize * W / 390)}px "Bebas Neue"`;
+    ctx.fillStyle = textColor;
+    ctx.textAlign = align;
+    ctx.letterSpacing = tracking + 'px';
+    ctx.shadowColor = 'rgba(0,0,0,0.8)';
+    ctx.shadowBlur = 20;
+    const lines = title.split('\n');
+    const lineH = Math.round(titleSize * W / 390) * 0.9;
+    lines.forEach((line, i) => ctx.fillText(line, x, y + i * lineH));
+    ctx.shadowBlur = 0;
+    ctx.letterSpacing = '0px';
+    return lines.length * lineH;
+  };
+
+  const drawSubtitle = (x, y, align) => {
+    if (!subtitle) return 0;
+    ctx.font = `600 ${Math.round(W * 0.025)}px "Barlow Condensed"`;
+    ctx.fillStyle = textColor;
+    ctx.globalAlpha = 0.4;
+    ctx.textAlign = align;
+    ctx.letterSpacing = '3px';
+    ctx.fillText(subtitle.toUpperCase(), x, y);
+    ctx.globalAlpha = 1;
+    ctx.letterSpacing = '0px';
+    return Math.round(W * 0.035);
+  };
+
+  const drawDivider = (y) => {
+    ctx.strokeStyle = primary;
+    ctx.globalAlpha = 0.4;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    const grd = ctx.createLinearGradient(W * 0.05, 0, W * 0.95, 0);
+    grd.addColorStop(0, 'transparent');
+    grd.addColorStop(0.5, primary);
+    grd.addColorStop(1, 'transparent');
+    ctx.strokeStyle = grd;
+    ctx.moveTo(W * 0.06, y);
+    ctx.lineTo(W * 0.94, y);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  };
+
+  const drawStatBlock = (x, y, w, val, unitLabel, subLabel, align) => {
+    if (!val) return;
+    ctx.textAlign = align;
+    ctx.font = `${Math.round(W * 0.075)}px "Bebas Neue"`;
+    ctx.fillStyle = textColor;
+    ctx.fillText(val, x, y);
+    const valH = Math.round(W * 0.075);
+    ctx.font = `700 ${Math.round(W * 0.022)}px "Barlow Condensed"`;
+    ctx.fillStyle = primary;
+    ctx.letterSpacing = '2px';
+    ctx.fillText(unitLabel.toUpperCase(), x, y + valH + 2);
+    ctx.letterSpacing = '0px';
+    if (subLabel) {
+      ctx.font = `${Math.round(W * 0.018)}px "Barlow Condensed"`;
+      ctx.fillStyle = textColor;
+      ctx.globalAlpha = 0.3;
+      ctx.fillText(subLabel.toUpperCase(), x, y + valH + Math.round(W * 0.032));
+      ctx.globalAlpha = 1;
+    }
+  };
+
+  const drawMainDist = (x, y, align) => {
+    if (!dist) return 0;
+    ctx.textAlign = align;
+    ctx.font = `${Math.round(W * 0.2)}px "Bebas Neue"`;
+    ctx.fillStyle = textColor;
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 15;
+    ctx.fillText(dist, x, y);
+    ctx.shadowBlur = 0;
+    const distH = Math.round(W * 0.2);
+    ctx.font = `700 ${Math.round(W * 0.03)}px "Barlow Condensed"`;
+    ctx.fillStyle = primary;
+    ctx.letterSpacing = '5px';
+    ctx.fillText((cfg.distanceLabel || 'KILOMETER').toUpperCase(), x, y + distH);
+    ctx.letterSpacing = '0px';
+    return distH + Math.round(W * 0.04);
+  };
+
+  const drawSecondaryStats = (startY) => {
+    const items = [];
+    if (time) items.push({ val: time, unit: cfg.timeLabel || 'Time' });
+    if (avg) items.push({ val: avg, unit: cfg.avgLabel || 'Avg', sub: 'km/h' });
+    if (max) items.push({ val: max, unit: cfg.maxLabel || 'Max', sub: 'km/h' });
+    if (items.length === 0) return;
+
+    const colW = (W * 0.88) / items.length;
+    const startX = W * 0.06;
+    items.forEach((item, i) => {
+      const cx = startX + colW * i + colW / 2;
+      if (i > 0) {
+        ctx.strokeStyle = primary + '44';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(startX + colW * i, startY + 4);
+        ctx.lineTo(startX + colW * i, startY + Math.round(W * 0.13));
+        ctx.stroke();
+      }
+      drawStatBlock(cx, startY, colW, item.val, item.unit, item.sub || '', 'center');
+    });
+  };
+
+  const drawFooter = (y) => {
+    ctx.font = `${Math.round(W * 0.02)}px "Barlow Condensed"`;
+    ctx.fillStyle = textColor;
+    ctx.globalAlpha = 0.22;
+    ctx.textAlign = 'left';
+    ctx.letterSpacing = '3px';
+    ctx.fillText(footerTag.toUpperCase(), W * 0.06, y);
+    ctx.textAlign = 'right';
+    ctx.fillText('SDK DIGITAL WORKS', W * 0.94, y);
+    ctx.globalAlpha = 1;
+    ctx.letterSpacing = '0px';
+  };
+
+  // ── LAYOUTS ──
+  if (layout === 'cinematic') {
+    // Title top, route center, stats bottom
+    drawEyebrow(W/2, H * 0.05, 'center');
+    drawTitle(W/2, H * 0.09, 'center');
+    drawSubtitle(W/2, H * 0.09 + Math.round(titleSize * W / 390) * 1.9, 'center');
+    drawDivider(H * 0.68);
+    drawMainDist(W/2, H * 0.7, 'center');
+    drawSecondaryStats(H * 0.84);
+    drawFooter(H * 0.95);
+  }
+  else if (layout === 'editorial') {
+    // Left-aligned title, right stats
+    drawEyebrow(W * 0.06, H * 0.05, 'left');
+    drawTitle(W * 0.06, H * 0.1, 'left');
+    drawSubtitle(W * 0.06, H * 0.1 + Math.round(titleSize * W / 390) * 1.9, 'left');
+    // Horizontal line
+    ctx.strokeStyle = primary;
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = 0.6;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.06, H * 0.68);
+    ctx.lineTo(W * 0.94, H * 0.68);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    drawMainDist(W * 0.06, H * 0.7, 'left');
+    drawSecondaryStats(H * 0.84);
+    drawFooter(H * 0.95);
+  }
+  else if (layout === 'minimal') {
+    // Minimal — huge distance center, tiny everything else
+    drawEyebrow(W/2, H * 0.04, 'center');
+    // Giant distance in middle
+    ctx.font = `${Math.round(W * 0.28)}px "Bebas Neue"`;
+    ctx.fillStyle = textColor;
+    ctx.textAlign = 'center';
+    ctx.globalAlpha = 0.9;
+    if (dist) ctx.fillText(dist, W/2, H * 0.35);
+    ctx.globalAlpha = 1;
+    ctx.font = `700 ${Math.round(W * 0.025)}px "Barlow Condensed"`;
+    ctx.fillStyle = primary;
+    ctx.letterSpacing = '8px';
+    if (dist) ctx.fillText((cfg.distanceLabel || 'KM').toUpperCase(), W/2, H * 0.63);
+    ctx.letterSpacing = '0px';
+    // Small title above footer
+    ctx.font = `${Math.round(W * 0.07)}px "Bebas Neue"`;
+    ctx.fillStyle = textColor;
+    ctx.textAlign = 'center';
+    ctx.fillText(title.replace('\n', ' '), W/2, H * 0.72);
+    drawSecondaryStats(H * 0.82);
+    drawFooter(H * 0.95);
+  }
+  else if (layout === 'raw') {
+    // Title bottom, stats strip top
+    // Top strip stats
+    ctx.fillStyle = primary;
+    ctx.fillRect(0, 0, W, H * 0.12);
+    ctx.font = `700 ${Math.round(W * 0.025)}px "Barlow Condensed"`;
+    ctx.fillStyle = '#000';
+    ctx.textAlign = 'center';
+    ctx.letterSpacing = '2px';
+    if (dist) ctx.fillText(`${dist} KM  ·  ${time}  ·  ${avg} KM/H`, W/2, H * 0.045);
+    ctx.letterSpacing = '0px';
+    // Big title at bottom
+    ctx.font = `${Math.round(titleSize * 1.3 * W / 390)}px "Bebas Neue"`;
+    ctx.fillStyle = textColor;
+    ctx.textAlign = 'center';
+    ctx.letterSpacing = (tracking * 1.5) + 'px';
+    const lines = title.split('\n');
+    const lineH = Math.round(titleSize * 1.3 * W / 390) * 0.9;
+    lines.forEach((line, i) => ctx.fillText(line, W/2, H * 0.65 + i * lineH));
+    ctx.letterSpacing = '0px';
+    drawSubtitle(W/2, H * 0.65 + lines.length * lineH + 8, 'center');
+    drawFooter(H * 0.95);
+  }
+  else if (layout === 'story') {
+    // Immersive — eyebrow top, title mid, stats bottom split
+    drawEyebrow(W/2, H * 0.04, 'center');
+    drawDivider(H * 0.08);
+    // Title in middle of image
+    drawTitle(W/2, H * 0.38, 'center');
+    drawSubtitle(W/2, H * 0.38 + Math.round(titleSize * W / 390) * 1.9, 'center');
+    drawDivider(H * 0.65);
+    drawMainDist(W/2, H * 0.67, 'center');
+    drawSecondaryStats(H * 0.84);
+    drawFooter(H * 0.95);
+  }
+  else {
+    // Fallback = cinematic
+    drawEyebrow(W/2, H * 0.05, 'center');
+    drawTitle(W/2, H * 0.09, 'center');
+    drawDivider(H * 0.68);
+    drawMainDist(W/2, H * 0.7, 'center');
+    drawSecondaryStats(H * 0.84);
+    drawFooter(H * 0.95);
+  }
+}
+
+// ═══════════════════════════════════════
+// GENERATE
+// ═══════════════════════════════════════
+async function generate() {
+  const btn = document.getElementById('gen-btn');
+  btn.disabled = true;
+  btn.classList.add('loading');
+  btn.textContent = 'Generating...';
+
+  const prompt = document.getElementById('style-prompt').value.trim();
+  const stats = {
+    distance: document.getElementById('f-dist').value || '—',
+    time: document.getElementById('f-time').value || '—',
+    avg_speed: document.getElementById('f-avg').value || '—',
+    max_speed: document.getElementById('f-max').value || '',
+    elevation: '',
+  };
+
+  if (prompt) {
+    setStatus('AI is crafting your story...');
     try {
-      const base64 = src.split(',')[1];
-      const mediaType = src.split(';')[0].split(':')[1];
-
       const res = await fetch('/.netlify/functions/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'extract_stats', imageBase64: base64, mediaType })
+        body: JSON.stringify({ action: 'generate_story', stylePrompt: prompt, stats })
       });
-
-      if (!res.ok) throw new Error('API error');
-      const data = await res.json();
-      const stats = data.stats || {};
-
-      if (stats.distance) { document.getElementById('f-dist').value = stats.distance; currentStats.distance = stats.distance; }
-      if (stats.time) { document.getElementById('f-time').value = stats.time; currentStats.time = stats.time; }
-      if (stats.avg_speed) { document.getElementById('f-avg').value = stats.avg_speed; currentStats.avg = stats.avg_speed; }
-      if (stats.max_speed) { document.getElementById('f-max').value = stats.max_speed; currentStats.max = stats.max_speed; }
-
-      document.getElementById('stats-box').classList.add('show');
-      liveUpdate();
-      setStatus('✓ Stats detected — edit if needed');
-    } catch(e) {
-      setStatus('Stats uploaded — fill in manually if needed');
-      document.getElementById('stats-box').classList.add('show');
-    }
+      if (res.ok) {
+        const data = await res.json();
+        if (data.config) {
+          currentConfig = { ...getDefaultConfig(), ...data.config };
+        }
+      }
+    } catch(e) { console.error(e); }
   }
 
-  function liveUpdate() {
-    const dist = document.getElementById('f-dist').value;
-    const time = document.getElementById('f-time').value;
-    const avg = document.getElementById('f-avg').value;
-    const max = document.getElementById('f-max').value;
-    if (dist) document.getElementById('s-dist').textContent = dist;
-    if (time) document.getElementById('s-time').textContent = time;
-    if (avg) document.getElementById('s-avg').textContent = avg;
-    if (max) document.getElementById('s-max').textContent = max;
-  }
+  await renderPreview();
+  document.getElementById('dl-btn').style.display = 'block';
+  btn.classList.remove('loading');
+  btn.textContent = 'Generate Again';
+  btn.disabled = false;
+  setStatus('✓ Ready to post! 🔥');
+}
 
-  // Apply full story config from AI
-  function applyConfig(config) {
-    if (!config) return;
+function setStatus(msg) { document.getElementById('status').textContent = msg; }
 
-    const c = config.colors || {};
-    const t = config.typography || {};
-    const cw = config.copywriting || {};
-    const l = config.layout || {};
+// ═══════════════════════════════════════
+// DOWNLOAD — render at full 1080x1920
+// ═══════════════════════════════════════
+async function downloadStory() {
+  setStatus('Rendering at 1080×1920...');
+  try {
+    await waitForFonts();
+    const W = 1080, H = 1920;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
 
-    // Photo filter
-    if (config.photoFilter) document.getElementById('s-bg').style.filter = config.photoFilter;
-
-    // Gradient
-    if (config.gradient) document.getElementById('s-grad').style.background = config.gradient;
-
-    // Vignette
-    if (config.vignette) document.getElementById('s-vignette').style.boxShadow = config.vignette;
-
-    // Title
-    const titleEl = document.getElementById('s-title');
-    if (config.rideTitle) titleEl.innerHTML = config.rideTitle.replace(' ', '<br>');
-    if (t.titleSize) titleEl.style.fontSize = t.titleSize;
-    if (t.titleTracking) titleEl.style.letterSpacing = t.titleTracking;
-    if (c.accent) titleEl.style.color = c.accent;
-
-    // Subtitle
-    if (config.rideSubtitle) document.getElementById('s-subtitle').textContent = config.rideSubtitle;
-    if (c.accent) document.getElementById('s-subtitle').style.color = c.accent;
-
-    // Eyebrow & dots
-    const eyebrow = document.getElementById('s-eyebrow');
-    if (c.primary) { eyebrow.style.color = c.primary; document.getElementById('s-dot1').style.background = c.primary; document.getElementById('s-dot2').style.background = c.primary; }
-    if (cw.eyebrow) document.getElementById('s-date').textContent = cw.eyebrow;
-
-    // Dividers
-    if (c.primary) {
-      const divColor = `rgba(${hexToRgb(c.primary)},0.4)`;
-      document.getElementById('s-divl').style.background = `linear-gradient(to right, transparent, ${divColor})`;
-      document.getElementById('s-divr').style.background = `linear-gradient(to right, transparent, ${divColor})`;
-      document.getElementById('s-vd1').style.background = divColor;
-      document.getElementById('s-vd2').style.background = divColor;
-      document.getElementById('s-fdot').style.background = c.primary;
-    }
-
-    // Stats colors
-    const statEls = ['s-dist', 's-time', 's-avg', 's-max'];
-    statEls.forEach(id => { if (c.accent) document.getElementById(id).style.color = c.accent; });
-    const unitEls = ['s-dist-lbl', 's-time-unit', 's-avg-unit', 's-max-unit'];
-    unitEls.forEach(id => { if (c.primary) document.getElementById(id).style.color = c.primary; });
-
-    // Labels in detected language
-    if (cw.distanceLabel) document.getElementById('s-dist-lbl').textContent = cw.distanceLabel;
-    if (cw.timeLabel) document.getElementById('s-time-unit').textContent = cw.timeLabel;
-    if (cw.avgLabel) document.getElementById('s-avg-unit').textContent = cw.avgLabel;
-    if (cw.maxLabel) document.getElementById('s-max-unit').textContent = cw.maxLabel;
-    if (cw.footerTag) document.getElementById('s-footer-tag').textContent = cw.footerTag;
-
-    // Route
-    applyRouteStyle({
-      routeOpacity: l.routeOpacity || 0.55,
-      routeScale: l.routeScale || 1.1,
-      routeRotation: l.routeRotation || -4,
-      routeGlow: c.primary ? `drop-shadow(0 0 5px ${c.primary}) drop-shadow(0 0 14px ${c.primary}88) brightness(1.1)` : defaultStyle.routeGlow,
-    });
-
-    liveUpdate();
-  }
-
-  function hexToRgb(hex) {
-    const r = parseInt(hex.slice(1,3),16);
-    const g = parseInt(hex.slice(3,5),16);
-    const b = parseInt(hex.slice(5,7),16);
-    return `${r},${g},${b}`;
-  }
-
-  async function generate() {
-    const btn = document.getElementById('gen-btn');
-    btn.disabled = true;
-    btn.classList.add('loading');
-    btn.textContent = 'Generating...';
-
-    const prompt = document.getElementById('style-prompt').value.trim();
-    const stats = {
-      distance: document.getElementById('f-dist').value || '—',
-      time: document.getElementById('f-time').value || '—',
-      avg_speed: document.getElementById('f-avg').value || '—',
-      max_speed: document.getElementById('f-max').value || '—',
-      elevation: '—'
+    // Scale up titleSize for full resolution
+    const scaledConfig = {
+      ...currentConfig,
+      titleSize: (currentConfig.titleSize || 72) * (W / document.getElementById('preview-box').offsetWidth),
     };
 
-    if (prompt) {
-      setStatus('Crafting your story with AI...');
-      try {
-        const res = await fetch('/.netlify/functions/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'generate_story', stylePrompt: prompt, stats })
-        });
+    await drawStory(ctx, W, H, scaledConfig, W / document.getElementById('preview-box').offsetWidth);
 
-        if (res.ok) {
-          const data = await res.json();
-          if (data.config) applyConfig(data.config);
-        }
-      } catch(e) {
-        console.error('Style generation error:', e);
-      }
-    }
-
-    showStory();
-    liveUpdate();
-    document.getElementById('dl-btn').style.display = 'block';
-
-    btn.classList.remove('loading');
-    btn.textContent = 'Generate Again';
-    btn.disabled = false;
-    setStatus('✓ Ready to post! 🔥');
+    const link = document.createElement('a');
+    link.download = `ride-recap-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+    setStatus('✓ Download started! 🔥');
+  } catch(e) {
+    console.error(e);
+    setStatus('Download failed — try a screenshot');
   }
-
-  function setStatus(msg) { document.getElementById('status').textContent = msg; }
-
-  // Download as proper 1080x1920 PNG
-  async function downloadStory() {
-    setStatus('Generating PNG...');
-    const storyEl = document.getElementById('story');
-
-    try {
-      // Capture at exact preview dimensions
-      const previewBox = document.querySelector('.preview-box');
-      const previewWidth = previewBox.offsetWidth;
-      const previewHeight = previewBox.offsetHeight;
-
-      const canvas = await html2canvas(storyEl, {
-        useCORS: true,
-        allowTaint: true,
-        scale: 1080 / previewWidth,
-        width: previewWidth,
-        height: previewHeight,
-        windowWidth: previewWidth,
-        windowHeight: previewHeight,
-        backgroundColor: '#000000',
-        logging: false,
-      });
-
-      // Ensure exact 1080x1920
-      const output = document.createElement('canvas');
-      output.width = 1080;
-      output.height = 1920;
-      const ctx = output.getContext('2d');
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, 1080, 1920);
-      ctx.drawImage(canvas, 0, 0, 1080, 1920);
-
-      const link = document.createElement('a');
-      link.download = `ride-recap-${Date.now()}.png`;
-      link.href = output.toDataURL('image/png', 1.0);
-      link.click();
-      setStatus('✓ Download started!');
-    } catch(e) {
-      console.error(e);
-      setStatus('Download failed — try a screenshot');
-    }
-  }
+}
 </script>
 </body>
 </html>
